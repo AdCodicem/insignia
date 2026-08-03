@@ -1,0 +1,31 @@
+.force-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.force-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.force-menu-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--force-accent);
+}
+
+.force-menu-item.active {
+  border-color: var(--force-accent);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.force-menu-item img {
+  display: block;
+}

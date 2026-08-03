@@ -1,0 +1,181 @@
+.learn h1 {
+  margin-bottom: 1.25rem;
+}
+
+.learn-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.learn-heading h1 {
+  margin-bottom: 1.25rem;
+}
+
+.lowvis-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+}
+
+.lowvis-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--gold);
+}
+
+.learn-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.grade-nav {
+  position: sticky;
+  top: 5rem;
+  max-height: calc(100svh - 7rem);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem;
+  background: var(--bg-elevated);
+}
+
+.grade-nav-group h3 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin: 0.75rem 0 0.35rem;
+  padding-left: 0.4rem;
+}
+
+.grade-nav-group:first-child h3 {
+  margin-top: 0.1rem;
+}
+
+.grade-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.grade-nav button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.grade-nav button:hover {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.grade-nav button.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.grade-detail {
+  text-align: left;
+}
+
+.grade-detail-body {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.25rem 0 1.75rem;
+  flex-wrap: wrap;
+}
+
+.grade-detail-text h2 {
+  font-size: 1.6rem;
+}
+
+.grade-detail-text dl {
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.grade-detail-text dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.grade-detail-text dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.grade-detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.grade-detail-counter {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.learn-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .learn-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-nav {
+    position: static;
+    max-height: none;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: visible;
+    gap: 1rem;
+  }
+
+  .grade-nav ul {
+    flex-direction: row;
+  }
+
+  .grade-detail-body {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .grade-detail-text dl {
+    align-items: center;
+  }
+}

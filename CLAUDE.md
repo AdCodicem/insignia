@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+A French-language, responsive React quiz app for learning and testing knowledge of French military ranks (grades) across four forces: Armée de Terre, Armée de l'Air et de l'Espace, Marine nationale, Gendarmerie nationale. It has a "learn" mode (browse ranks with insignia/appellation/command level) and a "test" mode (multiple-choice or autocomplete quiz with 4 difficulty levels and 4 question types). There is no backend — everything is static data plus `localStorage` for score history.
+
+## Commands
+
+```bash
+npm run dev        # start Vite dev server (http://localhost:5173)
+npm run typecheck  # tsc -b (type-check only, no emit)
+npm run build      # tsc -b && vite build — production build to dist/, fails on type errors
+npm run preview    # preview the production build
+npm run lint       # oxlint (config: .oxlintrc.json)
+```
+
+There is no test suite configured in this project.
+
+## TypeScript
+
+The project is TypeScript throughout (`.ts`/`.tsx`), configured via project references matching the official Vite `react-ts` template: `tsconfig.json` (root, references-only) → `tsconfig.app.json` (`src/`, strict) + `tsconfig.node.json` (`vite.config.ts`). `verbatimModuleSyntax` is on, so type-only imports must use `import type { ... }`.
+
+**`src/types.ts`** is the single source of truth for domain types shared across data, utils, and components: `Force`, `ForceId`, `Grade`, `GradeCategory`, `InsigniaSpec`, `Axis`, `QuestionTypeKey`/`QuestionTypeMode`, `Question`, `OptionEntry`, `Difficulty`, `QuizLength`, `QuizSettings`, `Answer`, `ScoreRecord`. Add new domain shapes here rather than inlining them in a component — everything else imports from it.
+
+Pages read `forceId` from `useParams()` (typed `string | undefined`) and call `getForce`/`getGrades`, which can return `undefined`/`[]` for an unknown id. `App.tsx`'s `ForceGuard` already redirects unknown `forceId`s to `/` at the router level, but each page (`Learn`, `ModeSelect`, `QuizFlow`) still does its own `if (!force) return null;` right after the lookup — that's for the type checker (`getForce` returns `Force | undefined`), not new runtime behavior.
+
+## Architecture
+
+**Rank data (`src/data/`)** is the source of truth and is what you'll edit when adding/correcting grades:
+- `forces.ts` — the 4 forces with their theme colors (`color`, `accent`, `strapColor`, `barColor`) and an `icon` key (`sword` | `wing` | `anchor` | `grenade`). Note: despite the `icon` field, the actual per-force badge shown in the UI is `components/ForceLogo.tsx`, which renders a real Wikimedia logo image (`FORCE_LOGOS`), not an icon drawn from this key.
+- `grades/{terre,air,marine,gendarmerie}.ts` — one array per force, each entry typed as `Grade`: `id`, `designation` (official rank name), `appellation` (how you address the person), `category` (`rang` | `sousOfficier` | `officier` | `officierGeneral`), `ordre` (0-indexed rank position, lowest first — used to pick "close" wrong-answer distractors), `commandement` (typical command level, free text), and `insignia` (spec consumed by the SVG renderer — see below).
+- `grades/index.ts` — aggregates the four arrays (`GRADES_BY_FORCE`, `getGrades(forceId)`) and `CATEGORY_LABELS`.
+
+**Insignia rendering (`src/components/Insignia.tsx`)** is a single generic SVG component driven entirely by data, not per-grade art assets. It draws a shoulder-board ("épaulette") shape colored per-force (`force.strapColor`) and overlays symbols based on `grade.insignia`:
+- `symbol: 'chevron'` — militaire du rang stripes (count = `count`).
+- `symbol: 'bar'` — sous-officier/officier bars; `extra` adds diamond ("losange") marks (adjudant grades); `wide: true` draws a single wide bar (major grades).
+- `symbol: 'star'` — officier général stars (`count` 2–5).
+These are stylized, non-official representations by design (avoids reproducing/copyright-sensitive official insignia) — keep new grades consistent with this scheme rather than trying to add photorealistic art.
+
+**Quiz generation (`src/utils/quiz.ts`)** is the core game logic, decoupled from any UI:
+- Four question types in `QUESTION_TYPES`, each a `promptAxis` → `answerAxis` pair over `'designation' | 'insignia' | 'appellation'` (e.g. `designation-to-insignia` shows the rank name and asks for the right insignia).
+- `buildOptionsPool(grades, axis)` builds the candidate answer pool for an axis; the `appellation` axis is deduplicated by text because multiple grades can share the same appellation (e.g. several ranks are all addressed as "Mon général").
+- Distractors are chosen via `pickDistractors`, biased toward grades with nearby `ordre` (adjacent ranks look/sound similar — this is intentional for difficulty).
+- `DIFFICULTY_OPTIONS_COUNT` maps difficulty → number of options (`facile: 2, moyen: 4, difficile: 6, expert: 'all'`). Expert mode returns the *entire* pool: for text axes (`designation`/`appellation`) the UI renders a free-text input with `<datalist>` autocomplete (see `question.suggestions`); for the `insignia` axis it renders every option as a clickable grid instead (autocomplete doesn't apply to images).
+- `buildQuiz({ grades, difficulty, questionTypeMode, length })` assembles the full question list; `questionTypeMode: 'mixed'` picks a random type per question, otherwise every question uses the same fixed type. `length` can be a number or `'all'`; if a numeric length exceeds the number of grades, targets repeat (with logic to avoid immediate back-to-back repeats).
+
+**Persistence (`src/utils/storage.ts`)** wraps `localStorage` (key `insignes-scores-v1`) to save/read quiz attempt records (`ScoreRecord`) per force. No accounts, no server.
+
+**Pages/flow (`src/pages/`)**, wired up with `react-router-dom` in `App.tsx`:
+- `Home.tsx` → `/` — pick a force.
+- `ModeSelect.tsx` → `/force/:forceId` — pick Apprentissage vs Test (guarded by `ForceGuard` in `App.tsx`, which redirects to `/` for an unknown `forceId`).
+- `Learn.tsx` → `/force/:forceId/apprendre` — flashcard-style browser through a force's grades, grouped by category in a sidebar.
+- `QuizFlow.tsx` → `/force/:forceId/test` — a single route that internally drives a local state machine (`step: 'setup' | 'playing' | 'result'`) across `pages/quiz/QuizSetup.tsx`, `QuizGame.tsx`, and `QuizResult.tsx`, rather than using separate routes per step. `QuizFlow` owns quiz config/results and calls `buildQuiz`/`saveScore`.
+
+When adding a new question type or answer axis, changes are needed in four places kept in sync: `QuestionTypeKey` in `types.ts` (type), `QUESTION_TYPES` in `utils/quiz.ts` (logic), `QUESTION_TYPE_LABELS` (setup UI label), and the rendering branch in `pages/quiz/QuizGame.tsx` (`promptAxis`/`answerAxis` switch).

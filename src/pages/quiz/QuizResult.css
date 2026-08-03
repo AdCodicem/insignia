@@ -1,0 +1,84 @@
+.quiz-result {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.quiz-result-score {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.quiz-result-score h1 {
+  font-size: 3rem;
+  margin: 0.5rem 0 0;
+}
+
+.quiz-result-percent {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.quiz-result-config {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 1rem;
+}
+
+.quiz-result-mistakes h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.mistake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.mistake-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  padding: 1rem;
+}
+
+.mistake-grade {
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  color: var(--text-h);
+}
+
+.mistake-detail {
+  margin: 0.1rem 0;
+  font-size: 0.9rem;
+}
+
+.mistake-detail .wrong {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.mistake-detail .right {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .mistake-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
