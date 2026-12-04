@@ -16,7 +16,8 @@ strictement pédagogique et non commercial.
 | Série | Armée(s) | Auteur | Licence |
 |---|---|---|---|
 | `Army-FRA-OF-*.svg`, `Army-FRA-OR-*.svg` | Armée de Terre | Bilou, amélioré par Skjoldbro | CC BY-SA 2.0/2.5/3.0 ou GFDL 1.2+ |
-| `France-Army-*_LowVis.svg` | Armée de Terre (basse visibilité) | Skjoldbro | CC BY-SA 4.0 |
+| `France-Army-*_LowVis.svg` | Armée de Terre (grattons basse visibilité) | Skjoldbro | CC BY-SA 4.0 |
+| `France-Army-*_HighVis-*.svg` | Armée de Terre (grattons haute visibilité) | Bilou | CC BY-SA 3.0 |
 | `French_Air_Force-*.svg` | Armée de l'Air et de l'Espace | Rama | CC BY-SA 2.0 France / CeCILL |
 | `French_Navy-Rama_NG-*.svg`, `French_Navy_NG-*.svg` | Marine nationale | Rama | CC BY-SA 2.0 France / CeCILL |
 | `*_gd.svg` (Gend, Mdc, Adj, Adc, Major, Slt, Ltn, Cne, Cen, Lcl, Col) | Gendarmerie nationale | Mangouste35 | CC BY-SA 3.0 / GFDL 1.2+ |
@@ -27,6 +28,57 @@ française*, *Ranks in the French Army*, *Ranks in the French Air and Space Forc
 the French Navy*, *Grades de la Gendarmerie nationale française*, et vérification visuelle
 directe des fichiers SVG (rendu + comptage des étoiles/barrettes) pour lever les ambiguïtés de
 nommage.
+
+## Grattons (insignes de poitrine)
+
+L'application propose trois visuels par grade : l'épaulette, le gratton haute visibilité et le
+gratton basse visibilité. Seule l'Armée de Terre a des grattons sur Wikimedia Commons (recherche du
+04/12/2026 dans les catégories de rangs de chaque armée et sur les articles Wikipédia FR/EN). Pour
+l'Air, la Marine et la Gendarmerie, Commons n'a que des galons de manche (`*_Sleeve.svg`), qui ne
+sont pas des grattons : le choix du gratton n'est donc pas proposé pour ces armées.
+
+Un grade sans fichier est affiché comme un carré vide, du fond de la série : vert `#546738` pour les
+grattons haute visibilité (fond du fichier `OR-1`), noir pour ceux des officiers généraux, sable
+`#9b8856` pour les grattons basse visibilité. Ces grades sont exclus des questions à image du Test.
+
+Variante d'arme (haute visibilité) : le Test et la première colonne d'Apprendre utilisent les
+armes à pied (« galons de couleur dominante or », comme les épaulettes affichées). Apprendre montre
+aussi la variante armes montées, aux couleurs inversées (Wikipédia FR, *Grades de l'Armée de terre
+française* : « Pour la cavalerie, le train, le matériel, les anciennes armes montées et les
+chasseurs (infanterie) dont la couleur dominante est l'argent, il convient d'inverser la
+couleur »). Le grade associé à chaque fichier vient de sa description sur Commons.
+
+| Grade | Haute visibilité, armes à pied | Haute visibilité, armes montées | Basse visibilité |
+|---|---|---|---|
+| Soldat | `OR-1 HighVis Background-Green` | identique | aucun fichier |
+| Soldat de 1re classe | `OR-2 HighVis-Red Background-Green` | `OR-2 HighVis-Yellow Background-Green` | `OR-2 LowVis` |
+| Caporal | `OR-3 HighVis-Red Background-Green` | `OR-3 HighVis-Yellow Background-Green` (Brigadier) | `OR-3 LowVis` |
+| Caporal-chef | `OR-4a HighVis-Red-Yellow Background-Green` | `OR-4a HighVis-Yellow-White Background-Green` (Brigadier-chef) | `OR-4a LowVis` |
+| Caporal-chef de 1re classe | `OR-4b HighVis-Red-Yellow Background-Green` | `OR-4b HighVis-Yellow-White Background-Green` | `OR-4b LowVis` |
+| Sergent | `OR-5 HighVis-Yellow Background-Green` | `OR-5 HighVis-White Background-Green` (Maréchal des logis) | `OR-5 LowVis` |
+| Sergent-chef | `OR-6 HighVis-Yellow Background-Green` | `OR-6 HighVis-White Background-Green` (Maréchal des logis-chef) | `OR-6 LowVis` |
+| Adjudant | `OR-8 HighVis-White Background-Green` | `OR-8 HighVis-Yellow Background-Green` | `OR-8 LowVis` |
+| Adjudant-chef | `OR-9a HighVis-Yellow Background-Green` | `OR-9a HighVis-White Background-Green` | `OR-9a LowVis` |
+| Major | `OR-9b HighVis-Yellow Background-Green` | `OR-9b HighVis-White Background-Green` | `OR-9b LowVis` |
+| Élève officier | `OF-0 HighVis-Yellow Background-Green` | aucun fichier | aucun fichier |
+| Aspirant | `OF-1a HighVis-Yellow Background-Green` | `OF-1a HighVis-White Background-Green` | `OF-(D) LowVis` |
+| Sous-lieutenant | `OF-1b HighVis-Yellow Background-Green` | `OF-1b HighVis-White Background-Green` | `OF-1a LowVis` |
+| Lieutenant | `OF-1c HighVis-Yellow Background-Green` | `OF-1c HighVis-White Background-Green` | `OF-1b LowVis` |
+| Capitaine | `OF-2 HighVis-Yellow Background-Green` | `OF-2 HighVis-White Background-Green` | `OF-2 LowVis` |
+| Commandant | `OF-3 HighVis-Yellow Background-Green` | `OF-3 HighVis-White Background-Green` | `OF-3 LowVis` |
+| Lieutenant-colonel | `OF-4 HighVis-Yellow Background-Green` | `OF-4 HighVis-White Background-Green` | `OF-4 LowVis` |
+| Colonel | `OF-5 HighVis-Yellow Background-Green` | `OF-5 HighVis-White Background-Green` | `OF-5 LowVis` |
+| Général de brigade | `OF-6 HighVis-White Background-Black` | identique | `OF-6 LowVis` |
+| Général de division | `OF-7 HighVis-White Background-Black` | identique | `OF-7 LowVis` |
+| Général de corps d'armée | `OF-8 HighVis-White Background-Black` | identique | `OF-8 LowVis` |
+| Général d'armée | aucun fichier | aucun fichier | `OF-9 LowVis` |
+
+Noms abrégés : préfixe `France-Army-`, extension `.svg`. Les fichiers locaux sont dans
+`src/assets/insignia-gratton/terre` (armes à pied), `src/assets/insignia-gratton-montees/terre`
+(armes montées, seulement quand la variante diffère) et `src/assets/insignia-lowvis/terre`.
+Non repris : `OR-6b` (sergent-chef titulaire du BM2, une distinction introduite en 2022 et non un
+grade), `OR-5(D) LowVis` (élève sous-officier) et les variantes de couleur `OR-2` propres à
+certaines subdivisions d'arme.
 
 ## Logos des armées
 
@@ -40,7 +92,7 @@ nommage.
 ## Orientation des insignes de la Gendarmerie
 
 Les fichiers `*_gd.svg` sont dessinés à l'horizontale sur Wikimedia Commons (orientation
-manchette) ; ils sont tournés de 90° en CSS dans `Insignia.jsx` pour être affichés comme des
+manchette) ; ils sont tournés de 90° en CSS dans `Insignia.tsx` pour être affichés comme des
 épaulettes verticales, cohérent avec les autres armées.
 
 ## Abréviations des grades

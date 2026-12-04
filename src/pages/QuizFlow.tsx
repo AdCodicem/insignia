@@ -59,7 +59,7 @@ export default function QuizFlow() {
   if (!force) return null;
 
   if (step === 'playing') {
-    return <QuizGame force={force} questions={questions} lowVis={config!.lowVis} onFinish={handleFinish} />;
+    return <QuizGame force={force} questions={questions} insigniaVariant={config!.insigniaVariant} onFinish={handleFinish} />;
   }
 
   if (step === 'result') {
