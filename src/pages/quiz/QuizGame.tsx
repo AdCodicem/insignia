@@ -1,16 +1,10 @@
-import type { ChangeEvent, FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import { useMemo, useState } from 'react';
+import Autocomplete from '../../components/Autocomplete.tsx';
 import Insignia from '../../components/Insignia.tsx';
+import { normalize } from '../../utils/text.ts';
 import type { AbbreviationVariant, Answer, Force, OptionEntry, Question } from '../../types.ts';
 import './QuizGame.css';
-
-function normalize(str: string): string {
-  return str
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .trim()
-    .toLowerCase();
-}
 
 function describeVariant(v: AbbreviationVariant): string {
   if (!v.title) return `${v.abbr} est aussi accepté.`;
@@ -34,8 +28,6 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
   const question = questions[index];
   const isLast = index === questions.length - 1;
   const isAutocomplete = question.answerAxis !== 'insignia' && question.suggestions;
-
-  const datalistId = `suggestions-${index}`;
 
   function commitAnswer(chosenKey: string, chosenLabel: string) {
     if (answered) return;
@@ -110,20 +102,15 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
 
       {isAutocomplete ? (
         <form className="quiz-autocomplete" onSubmit={handleAutocompleteSubmit}>
-          <input
-            list={datalistId}
+          <Autocomplete
+            key={index}
             value={inputValue}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setInputValue(e.target.value)}
+            onChange={setInputValue}
+            suggestions={question.suggestions!}
             placeholder="Tape ta réponse..."
             disabled={answered}
-            autoComplete="off"
-            className={answered ? (answers[answers.length - 1]?.correct ? 'correct' : 'incorrect') : ''}
+            className={answered ? (lastAnswer?.correct ? 'correct' : 'incorrect') : ''}
           />
-          <datalist id={datalistId}>
-            {question.suggestions!.map((s) => (
-              <option key={s} value={s} />
-            ))}
-          </datalist>
           <button type="submit" className="btn btn-primary" disabled={answered || !inputValue.trim()}>
             Valider
           </button>
