@@ -4,8 +4,8 @@ Application React de quiz en français pour apprendre et tester ses connaissance
 
 L'application propose deux modes :
 
-- **Apprentissage** : parcourir les grades d'une force (insigne, désignation, appellation, niveau de commandement), classés par catégorie.
-- **Test** : quiz à choix multiples ou en saisie libre avec autocomplétion, avec 4 niveaux de difficulté et 4 types de questions.
+- **Apprentissage** : parcourir les grades d'une force (insigne, désignation, abréviation, appellation, niveau de commandement), classés par catégorie.
+- **Test** : quiz à choix multiples ou en saisie libre avec autocomplétion, avec 4 niveaux de difficulté et 7 types de questions (dont 3 sur les abréviations de grade).
 
 Il n'y a pas de backend : toutes les données sont statiques et l'historique des scores est conservé dans le `localStorage` du navigateur.
 
@@ -31,7 +31,7 @@ Il n'y a pas de suite de tests configurée pour ce projet.
 ## Structure du projet
 
 - `src/types.ts` — types de domaine partagés (grades, forces, questions, quiz, scores...).
-- `src/data/` — données de référence : les 4 forces (`forces.ts`) et les grades de chacune (`grades/{terre,air,marine,gendarmerie}.ts`). C'est ici qu'on ajoute ou corrige des grades.
+- `src/data/` — données de référence : les 4 forces (`forces.ts`) et les grades de chacune (`grades/{terre,air,marine,gendarmerie}.ts`). C'est ici qu'on ajoute ou corrige des grades. Les sources des abréviations sont tracées grade par grade dans [CREDITS.md](CREDITS.md).
 - `src/components/Insignia.tsx` — rendu SVG générique des insignes, piloté par les données (pas d'images par grade), pour éviter de reproduire les insignes officiels.
 - `src/utils/quiz.ts` — génération des quiz (types de questions, tirage des distracteurs, difficulté).
 - `src/utils/storage.ts` — persistance des scores dans le `localStorage`.

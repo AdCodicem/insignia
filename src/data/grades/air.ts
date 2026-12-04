@@ -1,4 +1,5 @@
 // Grades de l'Armée de l'Air et de l'Espace.
+// "abbreviation" : abréviation principale et variantes acceptées ; sources et provenance par grade dans CREDITS.md.
 import type { Grade } from '../../types.ts';
 
 export const AIR: Grade[] = [
@@ -10,6 +11,7 @@ export const AIR: Grade[] = [
     ordre: 0,
     commandement: "Exécutant, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 0 },
+    abbreviation: { principal: 'AVT' },
   },
   {
     id: 'air-aviateur-1cl',
@@ -19,6 +21,7 @@ export const AIR: Grade[] = [
     ordre: 1,
     commandement: "Exécutant confirmé, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 1 },
+    abbreviation: { principal: 'AV1' },
   },
   {
     id: 'air-caporal',
@@ -28,6 +31,7 @@ export const AIR: Grade[] = [
     ordre: 2,
     commandement: "Chef d'équipe",
     insignia: { symbol: 'chevron', color: 'gold', count: 2 },
+    abbreviation: { principal: 'CAL' },
   },
   {
     id: 'air-caporal-chef',
@@ -37,6 +41,7 @@ export const AIR: Grade[] = [
     ordre: 3,
     commandement: "Chef d'équipe confirmé",
     insignia: { symbol: 'chevron', color: 'gold', count: 2, extra: 1 },
+    abbreviation: { principal: 'CLC' },
   },
   {
     id: 'air-sergent',
@@ -46,6 +51,7 @@ export const AIR: Grade[] = [
     ordre: 4,
     commandement: "Chef d'équipe spécialisée",
     insignia: { symbol: 'bar', color: 'silver', count: 2 },
+    abbreviation: { principal: 'SGT' },
   },
   {
     id: 'air-sergent-chef',
@@ -55,6 +61,7 @@ export const AIR: Grade[] = [
     ordre: 5,
     commandement: "Chef d'équipe confirmé",
     insignia: { symbol: 'bar', color: 'silver', count: 3 },
+    abbreviation: { principal: 'SCH', variants: [{ abbr: 'SGC' }] },
   },
   {
     id: 'air-adjudant',
@@ -64,6 +71,7 @@ export const AIR: Grade[] = [
     ordre: 6,
     commandement: "Adjoint au chef d'unité élémentaire",
     insignia: { symbol: 'bar', color: 'silver', count: 4 },
+    abbreviation: { principal: 'ADJ' },
   },
   {
     id: 'air-adjudant-chef',
@@ -73,6 +81,7 @@ export const AIR: Grade[] = [
     ordre: 7,
     commandement: 'Adjoint confirmé au chef d\'unité élémentaire',
     insignia: { symbol: 'bar', color: 'silver', count: 4, extra: 1 },
+    abbreviation: { principal: 'ADC' },
   },
   {
     id: 'air-major',
@@ -82,6 +91,7 @@ export const AIR: Grade[] = [
     ordre: 8,
     commandement: "Fonctions d'expertise ou de commandement d'unités élémentaires",
     insignia: { symbol: 'bar', color: 'gold', count: 1, extra: 1, wide: true },
+    abbreviation: { principal: 'MAJ' },
   },
   {
     id: 'air-eleve-officier',
@@ -109,6 +119,7 @@ export const AIR: Grade[] = [
     ordre: 11,
     commandement: "Chef de patrouille ou d'unité élémentaire subalterne",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'SLT' },
   },
   {
     id: 'air-lieutenant',
@@ -118,6 +129,7 @@ export const AIR: Grade[] = [
     ordre: 12,
     commandement: "Chef de patrouille ou d'unité élémentaire subalterne",
     insignia: { symbol: 'bar', color: 'gold', count: 2 },
+    abbreviation: { principal: 'LTN' },
   },
   {
     id: 'air-capitaine',
@@ -127,6 +139,7 @@ export const AIR: Grade[] = [
     ordre: 13,
     commandement: "Commandant d'escadrille",
     insignia: { symbol: 'bar', color: 'gold', count: 3 },
+    abbreviation: { principal: 'CNE' },
   },
   {
     id: 'air-commandant',
@@ -136,6 +149,7 @@ export const AIR: Grade[] = [
     ordre: 14,
     commandement: "Commandant d'escadron",
     insignia: { symbol: 'bar', color: 'gold', count: 4 },
+    abbreviation: { principal: 'COM' },
   },
   {
     id: 'air-lieutenant-colonel',
@@ -145,6 +159,7 @@ export const AIR: Grade[] = [
     ordre: 15,
     commandement: "Commandant en second d'une base aérienne",
     insignia: { symbol: 'bar', color: 'gold', count: 5 },
+    abbreviation: { principal: 'LCL' },
   },
   {
     id: 'air-colonel',
@@ -154,6 +169,7 @@ export const AIR: Grade[] = [
     ordre: 16,
     commandement: "Commandant de base aérienne",
     insignia: { symbol: 'bar', color: 'gold', count: 6 },
+    abbreviation: { principal: 'COL' },
   },
   {
     id: 'air-general-brigade',
@@ -163,6 +179,7 @@ export const AIR: Grade[] = [
     ordre: 17,
     commandement: 'Commandant de brigade aérienne',
     insignia: { symbol: 'star', color: 'silver', count: 2 },
+    abbreviation: { principal: 'GBA' },
   },
   {
     id: 'air-general-division',
@@ -172,6 +189,7 @@ export const AIR: Grade[] = [
     ordre: 18,
     commandement: 'Commandant de division aérienne',
     insignia: { symbol: 'star', color: 'silver', count: 3 },
+    abbreviation: { principal: 'GDA' },
   },
   {
     id: 'air-general-corps-aerien',
@@ -181,6 +199,7 @@ export const AIR: Grade[] = [
     ordre: 19,
     commandement: 'Commandant de corps aérien',
     insignia: { symbol: 'star', color: 'silver', count: 4 },
+    abbreviation: { principal: 'GCA' },
   },
   {
     id: 'air-general-armee-aerienne',
@@ -190,5 +209,6 @@ export const AIR: Grade[] = [
     ordre: 20,
     commandement: "Grade le plus élevé, ex : chef d'état-major de l'armée de l'Air et de l'Espace",
     insignia: { symbol: 'star', color: 'silver', count: 5 },
+    abbreviation: { principal: 'GAA' },
   },
 ];

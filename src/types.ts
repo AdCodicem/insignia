@@ -30,6 +30,21 @@ export interface InsigniaSpec {
   wide?: boolean;
 }
 
+// Variante d'abréviation acceptée comme bonne réponse en saisie libre. Sans `title`, c'est une
+// autre graphie du même intitulé (ex. MJR pour Major) ; avec `title`, c'est l'abréviation d'un
+// intitulé alternatif propre à une arme ou un corps (ex. BRI = Brigadier dans les armes montées),
+// affiché sur la fiche Apprentissage.
+export interface AbbreviationVariant {
+  abbr: string;
+  title?: string;
+  context?: string;
+}
+
+export interface GradeAbbreviation {
+  principal: string;
+  variants?: AbbreviationVariant[];
+}
+
 export interface Grade {
   id: string;
   designation: string;
@@ -38,15 +53,21 @@ export interface Grade {
   ordre: number;
   commandement: string;
   insignia: InsigniaSpec;
+  // Absente quand aucune source ne donne d'abréviation propre au grade : le grade est alors exclu
+  // des questions portant sur les abréviations. Sources : CREDITS.md.
+  abbreviation?: GradeAbbreviation;
 }
 
-export type Axis = 'designation' | 'insignia' | 'appellation';
+export type Axis = 'designation' | 'insignia' | 'appellation' | 'abbreviation';
 
 export type QuestionTypeKey =
   | 'designation-to-insignia'
   | 'insignia-to-designation'
   | 'insignia-to-appellation'
-  | 'designation-to-appellation';
+  | 'designation-to-appellation'
+  | 'abbreviation-to-designation'
+  | 'designation-to-abbreviation'
+  | 'insignia-to-abbreviation';
 
 export type QuestionTypeMode = QuestionTypeKey | 'mixed';
 
@@ -76,6 +97,8 @@ export interface Question {
   correctLabel?: string;
   options: OptionEntry[];
   suggestions: string[] | null;
+  // Variantes également acceptées en saisie libre (axe abréviation uniquement).
+  acceptedVariants: AbbreviationVariant[];
 }
 
 export interface QuizSettings {
@@ -89,6 +112,8 @@ export interface Answer {
   question: Question;
   chosenLabel: string;
   correct: boolean;
+  // Variante reconnue quand la réponse saisie n'est pas l'abréviation principale.
+  matchedVariant?: AbbreviationVariant;
 }
 
 export interface ScoreRecord {

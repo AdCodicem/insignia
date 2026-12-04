@@ -28,6 +28,7 @@ export default function Learn() {
   }, [grades]);
 
   const grade = grades[index];
+  const titledVariants = grade.abbreviation?.variants?.filter((v) => v.title) ?? [];
 
   if (!force) return null;
 
@@ -72,6 +73,27 @@ export default function Learn() {
             <div className="grade-detail-text">
               <h2>{grade.designation}</h2>
               <dl>
+                {grade.abbreviation && (
+                  <div>
+                    <dt>Abréviation</dt>
+                    <dd className="grade-abbr">{grade.abbreviation.principal}</dd>
+                  </div>
+                )}
+                {titledVariants.length > 0 && (
+                  <div>
+                    <dt>Selon l'arme ou le corps</dt>
+                    <dd>
+                      <ul>
+                        {titledVariants.map((v) => (
+                          <li key={v.abbr}>
+                            {v.title} (<span className="grade-abbr">{v.abbr}</span>)
+                            {v.context && <span className="grade-variant-context"> : {v.context}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt>On l'appelle</dt>
                   <dd>« {grade.appellation} »</dd>

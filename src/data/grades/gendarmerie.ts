@@ -1,4 +1,5 @@
 // Grades de la Gendarmerie nationale (corps en tenue - sous-officiers et officiers de gendarmerie).
+// "abbreviation" : abréviation principale et variantes acceptées ; sources et provenance par grade dans CREDITS.md.
 import type { Grade } from '../../types.ts';
 
 export const GENDARMERIE: Grade[] = [
@@ -19,6 +20,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 1,
     commandement: 'Militaire de terrain, pas de commandement',
     insignia: { symbol: 'bar', color: 'silver', count: 1 },
+    abbreviation: { principal: 'GND' },
   },
   {
     id: 'gendarmerie-mdl-chef',
@@ -28,6 +30,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 2,
     commandement: "Chef de brigade adjoint / chef d'équipe",
     insignia: { symbol: 'bar', color: 'silver', count: 2 },
+    abbreviation: { principal: 'MDC' },
   },
   {
     id: 'gendarmerie-adjudant',
@@ -37,6 +40,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 3,
     commandement: 'Commandant de brigade adjoint',
     insignia: { symbol: 'bar', color: 'silver', count: 3 },
+    abbreviation: { principal: 'ADJ' },
   },
   {
     id: 'gendarmerie-adjudant-chef',
@@ -46,6 +50,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 4,
     commandement: 'Commandant de brigade',
     insignia: { symbol: 'bar', color: 'silver', count: 4 },
+    abbreviation: { principal: 'ADC' },
   },
   {
     id: 'gendarmerie-major',
@@ -55,6 +60,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 5,
     commandement: "Fonctions d'expertise ou de commandant de communauté de brigades",
     insignia: { symbol: 'bar', color: 'gold', count: 1, extra: 1, wide: true },
+    abbreviation: { principal: 'MAJ', variants: [{ abbr: 'MJR' }] },
   },
   {
     id: 'gendarmerie-eleve-officier',
@@ -73,6 +79,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 7,
     commandement: "Stage en unité avant commissionnement, pas de commandement de plein exercice",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'ASP' },
   },
   {
     id: 'gendarmerie-sous-lieutenant',
@@ -82,6 +89,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 8,
     commandement: "Commandant d'unité subalterne",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'SLT' },
   },
   {
     id: 'gendarmerie-lieutenant',
@@ -91,6 +99,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 9,
     commandement: "Commandant de communauté de brigades ou chef de peloton",
     insignia: { symbol: 'bar', color: 'gold', count: 2 },
+    abbreviation: { principal: 'LTN' },
   },
   {
     id: 'gendarmerie-capitaine',
@@ -100,6 +109,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 10,
     commandement: "Commandant de compagnie de gendarmerie",
     insignia: { symbol: 'bar', color: 'gold', count: 3 },
+    abbreviation: { principal: 'CNE' },
   },
   {
     id: 'gendarmerie-chef-escadron',
@@ -109,6 +119,12 @@ export const GENDARMERIE: Grade[] = [
     ordre: 11,
     commandement: "Commandant en second de groupement",
     insignia: { symbol: 'bar', color: 'gold', count: 4 },
+    abbreviation: {
+      principal: 'CEN',
+      variants: [
+        { abbr: 'CDT', title: 'Commandant', context: 'corps technique et administratif' },
+      ],
+    },
   },
   {
     id: 'gendarmerie-lieutenant-colonel',
@@ -118,6 +134,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 12,
     commandement: 'Commandant en second de groupement départemental',
     insignia: { symbol: 'bar', color: 'gold', count: 5 },
+    abbreviation: { principal: 'LCL' },
   },
   {
     id: 'gendarmerie-colonel',
@@ -127,6 +144,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 13,
     commandement: 'Commandant de groupement départemental',
     insignia: { symbol: 'bar', color: 'gold', count: 6 },
+    abbreviation: { principal: 'COL' },
   },
   {
     id: 'gendarmerie-general-brigade',
@@ -136,6 +154,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 14,
     commandement: 'Commandant de région de gendarmerie',
     insignia: { symbol: 'star', color: 'silver', count: 2 },
+    abbreviation: { principal: 'GBR' },
   },
   {
     id: 'gendarmerie-general-division',
@@ -145,6 +164,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 15,
     commandement: 'Commandant de zone de défense',
     insignia: { symbol: 'star', color: 'silver', count: 3 },
+    abbreviation: { principal: 'GDI' },
   },
   {
     id: 'gendarmerie-general-corps-armee',
@@ -154,6 +174,7 @@ export const GENDARMERIE: Grade[] = [
     ordre: 16,
     commandement: 'Commandement de haut niveau',
     insignia: { symbol: 'star', color: 'silver', count: 4 },
+    abbreviation: { principal: 'GCA' },
   },
   {
     id: 'gendarmerie-general-armee',
@@ -163,5 +184,6 @@ export const GENDARMERIE: Grade[] = [
     ordre: 17,
     commandement: "Grade le plus élevé, ex : directeur général de la gendarmerie nationale",
     insignia: { symbol: 'star', color: 'silver', count: 5 },
+    abbreviation: { principal: 'GAR' },
   },
 ];
