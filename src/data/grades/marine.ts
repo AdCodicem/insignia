@@ -2,6 +2,7 @@
 // Traditionnellement, à partir de capitaine de corvette, les officiers commandant un bâtiment
 // sont appelés "Commandant" par courtoisie ; c'est l'appellation retenue ici pour ces 3 grades.
 // La Marine n'utilise pas le "mon" devant les grades (contrairement à Terre/Air/Gendarmerie).
+// "abbreviation" : abréviation principale et variantes acceptées ; sources et provenance par grade dans CREDITS.md.
 import type { Grade } from '../../types.ts';
 
 export const MARINE: Grade[] = [
@@ -13,6 +14,7 @@ export const MARINE: Grade[] = [
     ordre: 0,
     commandement: 'Élève marin en formation initiale, pas de commandement',
     insignia: { symbol: 'chevron', color: 'gold', count: 0 },
+    abbreviation: { principal: 'MO' },
   },
   {
     id: 'marine-matelot',
@@ -22,6 +24,7 @@ export const MARINE: Grade[] = [
     ordre: 1,
     commandement: "Exécutant, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 0 },
+    abbreviation: { principal: 'MO2' },
   },
   {
     id: 'marine-qm2',
@@ -31,6 +34,7 @@ export const MARINE: Grade[] = [
     ordre: 2,
     commandement: "Exécutant confirmé, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 1 },
+    abbreviation: { principal: 'QM2' },
   },
   {
     id: 'marine-qm1',
@@ -40,6 +44,7 @@ export const MARINE: Grade[] = [
     ordre: 3,
     commandement: "Chef de petite équipe",
     insignia: { symbol: 'chevron', color: 'gold', count: 2 },
+    abbreviation: { principal: 'QM1' },
   },
   {
     id: 'marine-second-maitre',
@@ -49,6 +54,7 @@ export const MARINE: Grade[] = [
     ordre: 4,
     commandement: 'Chef de poste',
     insignia: { symbol: 'bar', color: 'silver', count: 2 },
+    abbreviation: { principal: 'SM' },
   },
   {
     id: 'marine-maitre',
@@ -58,6 +64,7 @@ export const MARINE: Grade[] = [
     ordre: 5,
     commandement: 'Chef de poste confirmé',
     insignia: { symbol: 'bar', color: 'silver', count: 3 },
+    abbreviation: { principal: 'MT' },
   },
   {
     id: 'marine-premier-maitre',
@@ -67,6 +74,7 @@ export const MARINE: Grade[] = [
     ordre: 6,
     commandement: 'Chef de service à bord',
     insignia: { symbol: 'bar', color: 'silver', count: 4 },
+    abbreviation: { principal: 'PM' },
   },
   {
     id: 'marine-maitre-principal',
@@ -76,6 +84,7 @@ export const MARINE: Grade[] = [
     ordre: 7,
     commandement: "Chef de service confirmé, expertise",
     insignia: { symbol: 'bar', color: 'silver', count: 4, extra: 1 },
+    abbreviation: { principal: 'MP' },
   },
   {
     id: 'marine-major',
@@ -85,6 +94,7 @@ export const MARINE: Grade[] = [
     ordre: 8,
     commandement: "Fonctions d'expertise ou de commandement d'unités élémentaires",
     insignia: { symbol: 'bar', color: 'gold', count: 1, extra: 1, wide: true },
+    abbreviation: { principal: 'MAJ' },
   },
   {
     id: 'marine-eleve-officier',
@@ -94,6 +104,7 @@ export const MARINE: Grade[] = [
     ordre: 9,
     commandement: "Élève-officier à l'École navale, en formation initiale",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'EO' },
   },
   {
     id: 'marine-aspirant',
@@ -103,6 +114,7 @@ export const MARINE: Grade[] = [
     ordre: 10,
     commandement: "Stage en unité avant commissionnement, pas de commandement de plein exercice",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'ASP' },
   },
   {
     id: 'marine-enseigne-2cl',
@@ -112,6 +124,7 @@ export const MARINE: Grade[] = [
     ordre: 11,
     commandement: "Chef de quart débutant",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'EV2' },
   },
   {
     id: 'marine-enseigne-1cl',
@@ -121,6 +134,7 @@ export const MARINE: Grade[] = [
     ordre: 12,
     commandement: 'Chef de quart',
     insignia: { symbol: 'bar', color: 'gold', count: 2 },
+    abbreviation: { principal: 'EV1' },
   },
   {
     id: 'marine-lieutenant-vaisseau',
@@ -130,6 +144,7 @@ export const MARINE: Grade[] = [
     ordre: 13,
     commandement: "Officier en second sur petite unité, chef de service",
     insignia: { symbol: 'bar', color: 'gold', count: 3 },
+    abbreviation: { principal: 'LV' },
   },
   {
     id: 'marine-capitaine-corvette',
@@ -139,6 +154,7 @@ export const MARINE: Grade[] = [
     ordre: 14,
     commandement: "Commandant de petit bâtiment (patrouilleur, chasseur de mines)",
     insignia: { symbol: 'bar', color: 'gold', count: 4 },
+    abbreviation: { principal: 'CC' },
   },
   {
     id: 'marine-capitaine-fregate',
@@ -148,6 +164,7 @@ export const MARINE: Grade[] = [
     ordre: 15,
     commandement: "Commandant de frégate",
     insignia: { symbol: 'bar', color: 'gold', count: 5 },
+    abbreviation: { principal: 'CF' },
   },
   {
     id: 'marine-capitaine-vaisseau',
@@ -157,6 +174,7 @@ export const MARINE: Grade[] = [
     ordre: 16,
     commandement: "Commandant de grand bâtiment (porte-avions, base navale)",
     insignia: { symbol: 'bar', color: 'gold', count: 6 },
+    abbreviation: { principal: 'CV' },
   },
   {
     id: 'marine-contre-amiral',
@@ -166,6 +184,7 @@ export const MARINE: Grade[] = [
     ordre: 17,
     commandement: "Commandant d'une force navale",
     insignia: { symbol: 'star', color: 'silver', count: 2 },
+    abbreviation: { principal: 'CA' },
   },
   {
     id: 'marine-vice-amiral',
@@ -175,6 +194,7 @@ export const MARINE: Grade[] = [
     ordre: 18,
     commandement: "Commandant d'une grande force maritime",
     insignia: { symbol: 'star', color: 'silver', count: 3 },
+    abbreviation: { principal: 'VA' },
   },
   {
     id: 'marine-vice-amiral-escadre',
@@ -184,6 +204,7 @@ export const MARINE: Grade[] = [
     ordre: 19,
     commandement: 'Commandement de haut niveau, ex : préfet maritime',
     insignia: { symbol: 'star', color: 'silver', count: 4 },
+    abbreviation: { principal: 'VAE' },
   },
   {
     id: 'marine-amiral',
@@ -193,5 +214,6 @@ export const MARINE: Grade[] = [
     ordre: 20,
     commandement: "Grade le plus élevé, ex : chef d'état-major de la Marine",
     insignia: { symbol: 'star', color: 'silver', count: 5 },
+    abbreviation: { principal: 'AL' },
   },
 ];

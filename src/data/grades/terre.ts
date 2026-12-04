@@ -2,6 +2,7 @@
 // "ordre" = position dans la hiérarchie (0 = le plus bas), utilisé pour générer des propositions proches en difficulté.
 // "insignia" alimente le rendu de secours stylisé (src/components/Insignia.jsx) ; les grades avec
 // une image réelle disponible (src/assets/insignia/terre) l'affichent à la place, voir CREDITS.md.
+// "abbreviation" : abréviation principale et variantes acceptées ; sources et provenance par grade dans CREDITS.md.
 import type { Grade } from '../../types.ts';
 
 export const TERRE: Grade[] = [
@@ -13,6 +14,7 @@ export const TERRE: Grade[] = [
     ordre: 0,
     commandement: "Exécutant, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 0 },
+    abbreviation: { principal: 'SDT' },
   },
   {
     id: 'terre-soldat-1cl',
@@ -22,6 +24,7 @@ export const TERRE: Grade[] = [
     ordre: 1,
     commandement: "Exécutant confirmé, pas de commandement",
     insignia: { symbol: 'chevron', color: 'gold', count: 1 },
+    abbreviation: { principal: '1CL' },
   },
   {
     id: 'terre-caporal',
@@ -31,6 +34,13 @@ export const TERRE: Grade[] = [
     ordre: 2,
     commandement: "Chef d'équipe (3 à 4 personnes)",
     insignia: { symbol: 'chevron', color: 'gold', count: 2 },
+    abbreviation: {
+      principal: 'CAL',
+      variants: [
+        { abbr: 'CPL' },
+        { abbr: 'BRI', title: 'Brigadier', context: 'armes montées' },
+      ],
+    },
   },
   {
     id: 'terre-caporal-chef',
@@ -40,6 +50,12 @@ export const TERRE: Grade[] = [
     ordre: 3,
     commandement: "Chef d'équipe confirmé",
     insignia: { symbol: 'chevron', color: 'gold', count: 2, extra: 1 },
+    abbreviation: {
+      principal: 'CCH',
+      variants: [
+        { abbr: 'BCH', title: 'Brigadier-chef', context: 'armes montées' },
+      ],
+    },
   },
   {
     id: 'terre-caporal-chef-1cl',
@@ -49,6 +65,12 @@ export const TERRE: Grade[] = [
     ordre: 4,
     commandement: "Chef d'équipe confirmé, expertise",
     insignia: { symbol: 'chevron', color: 'gold', count: 3 },
+    abbreviation: {
+      principal: 'CC1',
+      variants: [
+        { abbr: 'BC1', title: 'Brigadier-chef de 1re classe' },
+      ],
+    },
   },
   {
     id: 'terre-sergent',
@@ -58,6 +80,12 @@ export const TERRE: Grade[] = [
     ordre: 5,
     commandement: 'Chef de groupe (environ 8 personnes)',
     insignia: { symbol: 'bar', color: 'silver', count: 2 },
+    abbreviation: {
+      principal: 'SGT',
+      variants: [
+        { abbr: 'MDL', title: 'Maréchal des logis', context: 'armes montées' },
+      ],
+    },
   },
   {
     id: 'terre-sergent-chef',
@@ -67,6 +95,12 @@ export const TERRE: Grade[] = [
     ordre: 6,
     commandement: 'Chef de groupe confirmé',
     insignia: { symbol: 'bar', color: 'silver', count: 3 },
+    abbreviation: {
+      principal: 'SCH',
+      variants: [
+        { abbr: 'MCH', title: 'Maréchal des logis-chef', context: 'armes montées' },
+      ],
+    },
   },
   {
     id: 'terre-adjudant',
@@ -76,6 +110,7 @@ export const TERRE: Grade[] = [
     ordre: 7,
     commandement: 'Adjoint au chef de section',
     insignia: { symbol: 'bar', color: 'silver', count: 4 },
+    abbreviation: { principal: 'ADJ' },
   },
   {
     id: 'terre-adjudant-chef',
@@ -85,6 +120,7 @@ export const TERRE: Grade[] = [
     ordre: 8,
     commandement: 'Adjoint confirmé au chef de section',
     insignia: { symbol: 'bar', color: 'silver', count: 4, extra: 1 },
+    abbreviation: { principal: 'ADC' },
   },
   {
     id: 'terre-major',
@@ -94,6 +130,7 @@ export const TERRE: Grade[] = [
     ordre: 9,
     commandement: "Fonctions d'expertise ou de commandement d'unités élémentaires",
     insignia: { symbol: 'bar', color: 'gold', count: 1, extra: 1, wide: true },
+    abbreviation: { principal: 'MAJ' },
   },
   {
     id: 'terre-eleve-officier',
@@ -103,6 +140,7 @@ export const TERRE: Grade[] = [
     ordre: 10,
     commandement: "Élève en école militaire de formation initiale des officiers (Saint-Cyr...)",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'EO' },
   },
   {
     id: 'terre-aspirant',
@@ -112,6 +150,7 @@ export const TERRE: Grade[] = [
     ordre: 11,
     commandement: "Stage en unité avant commissionnement, pas de commandement de plein exercice",
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'ASP' },
   },
   {
     id: 'terre-sous-lieutenant',
@@ -121,6 +160,7 @@ export const TERRE: Grade[] = [
     ordre: 12,
     commandement: 'Chef de section (environ 30 personnes)',
     insignia: { symbol: 'bar', color: 'gold', count: 1 },
+    abbreviation: { principal: 'SLT' },
   },
   {
     id: 'terre-lieutenant',
@@ -130,6 +170,7 @@ export const TERRE: Grade[] = [
     ordre: 13,
     commandement: 'Chef de section (environ 30 personnes)',
     insignia: { symbol: 'bar', color: 'gold', count: 2 },
+    abbreviation: { principal: 'LTN' },
   },
   {
     id: 'terre-capitaine',
@@ -139,6 +180,7 @@ export const TERRE: Grade[] = [
     ordre: 14,
     commandement: "Commandant d'unité, compagnie (100 à 150 personnes)",
     insignia: { symbol: 'bar', color: 'gold', count: 3 },
+    abbreviation: { principal: 'CNE' },
   },
   {
     id: 'terre-commandant',
@@ -148,6 +190,14 @@ export const TERRE: Grade[] = [
     ordre: 15,
     commandement: "Commandant en second ou chef de bureau d'état-major",
     insignia: { symbol: 'bar', color: 'gold', count: 4 },
+    abbreviation: {
+      principal: 'CDT',
+      variants: [
+        { abbr: 'CBA', title: 'Chef de bataillon', context: 'infanterie, génie, transmissions' },
+        { abbr: 'CES', title: "Chef d'escadrons", context: 'cavalerie' },
+        { abbr: 'CEN', title: "Chef d'escadron", context: 'artillerie, train' },
+      ],
+    },
   },
   {
     id: 'terre-lieutenant-colonel',
@@ -157,6 +207,7 @@ export const TERRE: Grade[] = [
     ordre: 16,
     commandement: "Commandant en second d'un régiment",
     insignia: { symbol: 'bar', color: 'gold', count: 5 },
+    abbreviation: { principal: 'LCL' },
   },
   {
     id: 'terre-colonel',
@@ -166,6 +217,7 @@ export const TERRE: Grade[] = [
     ordre: 17,
     commandement: "Commandant de régiment (800 à 1200 personnes)",
     insignia: { symbol: 'bar', color: 'gold', count: 6 },
+    abbreviation: { principal: 'COL' },
   },
   {
     id: 'terre-general-brigade',
@@ -175,6 +227,7 @@ export const TERRE: Grade[] = [
     ordre: 18,
     commandement: 'Commandant de brigade',
     insignia: { symbol: 'star', color: 'silver', count: 2 },
+    abbreviation: { principal: 'GBR' },
   },
   {
     id: 'terre-general-division',
@@ -184,6 +237,7 @@ export const TERRE: Grade[] = [
     ordre: 19,
     commandement: 'Commandant de division',
     insignia: { symbol: 'star', color: 'silver', count: 3 },
+    abbreviation: { principal: 'GDI' },
   },
   {
     id: 'terre-general-corps-armee',
@@ -193,6 +247,7 @@ export const TERRE: Grade[] = [
     ordre: 20,
     commandement: "Commandant de corps d'armée",
     insignia: { symbol: 'star', color: 'silver', count: 4 },
+    abbreviation: { principal: 'GCA' },
   },
   {
     id: 'terre-general-armee',
@@ -202,5 +257,6 @@ export const TERRE: Grade[] = [
     ordre: 21,
     commandement: "Grade le plus élevé, ex : chef d'état-major de l'armée de Terre",
     insignia: { symbol: 'star', color: 'silver', count: 5 },
+    abbreviation: { principal: 'GA' },
   },
 ];

@@ -156,6 +156,12 @@
   color: var(--error);
 }
 
+.quiz-feedback p.quiz-feedback-note {
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 480px) {
   .quiz-prompt-text {
     font-size: 1.5rem;

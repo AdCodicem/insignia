@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS } from '../../utils/quiz.ts';
+import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS, getEligibleGrades } from '../../utils/quiz.ts';
 import { getBestScore } from '../../utils/storage.ts';
 import { LOWVIS_INSIGNIA } from '../../data/insigniaAssets.ts';
 import type { Difficulty, Force, Grade, QuestionTypeMode, QuizLength, QuizSettings } from '../../types.ts';
@@ -12,6 +12,9 @@ const QUESTION_TYPE_MODES: QuestionTypeMode[] = [
   'insignia-to-designation',
   'insignia-to-appellation',
   'designation-to-appellation',
+  'abbreviation-to-designation',
+  'designation-to-abbreviation',
+  'insignia-to-abbreviation',
 ];
 const LENGTH_CHOICES: QuizLength[] = [10, 20, 'all'];
 
@@ -28,6 +31,7 @@ export default function QuizSetup({ force, grades, onStart }: QuizSetupProps) {
   const [lowVis, setLowVis] = useState(false);
   const best = getBestScore(force.id);
 
+  const eligibleCount = getEligibleGrades(grades, questionTypeMode).length;
   const lengthOptions = LENGTH_CHOICES.filter((l) => l === 'all' || l <= grades.length + 10);
   const hasLowVisSet = useMemo(() => grades.some((g) => LOWVIS_INSIGNIA[g.id]), [grades]);
 
@@ -82,7 +86,7 @@ export default function QuizSetup({ force, grades, onStart }: QuizSetupProps) {
               className={`option-btn ${length === l ? 'selected' : ''}`}
               onClick={() => setLength(l)}
             >
-              {l === 'all' ? `Tous les grades (${grades.length})` : `${l} questions`}
+              {l === 'all' ? `Tous les grades (${eligibleCount})` : `${l} questions`}
             </button>
           ))}
         </div>

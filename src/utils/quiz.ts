@@ -31,7 +31,37 @@ export const QUESTION_TYPES: Record<QuestionTypeKey, QuestionTypeConfig> = {
     answerAxis: 'appellation',
     prompt: (g) => `Comment s'adresse-t-on à "${g.designation}" ?`,
   },
+  'abbreviation-to-designation': {
+    promptAxis: 'abbreviation',
+    answerAxis: 'designation',
+    prompt: () => 'Quel grade correspond à cette abréviation ?',
+  },
+  'designation-to-abbreviation': {
+    promptAxis: 'designation',
+    answerAxis: 'abbreviation',
+    prompt: (g) => `Quelle est l'abréviation du grade "${g.designation}" ?`,
+  },
+  'insignia-to-abbreviation': {
+    promptAxis: 'insignia',
+    answerAxis: 'abbreviation',
+    prompt: () => "Quelle est l'abréviation de ce grade ?",
+  },
 };
+
+function usesAbbreviation(typeKey: QuestionTypeKey): boolean {
+  const { promptAxis, answerAxis } = QUESTION_TYPES[typeKey];
+  return promptAxis === 'abbreviation' || answerAxis === 'abbreviation';
+}
+
+// Un grade sans abréviation ne peut pas être la cible d'une question portant sur les abréviations.
+function isEligible(grade: Grade, typeKey: QuestionTypeKey): boolean {
+  return !usesAbbreviation(typeKey) || grade.abbreviation !== undefined;
+}
+
+// Grades pouvant être la cible d'une question pour ce mode ('mixed' : tous les grades).
+export function getEligibleGrades(grades: Grade[], mode: QuestionTypeMode): Grade[] {
+  return mode === 'mixed' ? grades : grades.filter((g) => isEligible(g, mode));
+}
 
 export const QUESTION_TYPE_LABELS: Record<QuestionTypeMode, string> = {
   mixed: 'Mélange de tous les types',
@@ -39,6 +69,9 @@ export const QUESTION_TYPE_LABELS: Record<QuestionTypeMode, string> = {
   'insignia-to-designation': 'Insigne → désignation',
   'insignia-to-appellation': 'Insigne → appellation',
   'designation-to-appellation': 'Désignation → appellation',
+  'abbreviation-to-designation': 'Abréviation → désignation',
+  'designation-to-abbreviation': 'Désignation → abréviation',
+  'insignia-to-abbreviation': 'Insigne → abréviation',
 };
 
 export const DIFFICULTY_OPTIONS_COUNT: Record<Difficulty, number | 'all'> = {
@@ -65,6 +98,16 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 function buildOptionsPool(grades: Grade[], axis: Axis): OptionEntry[] {
+  if (axis === 'abbreviation') {
+    const byAbbreviation = new Map<string, OptionEntry>();
+    grades.forEach((g) => {
+      const abbr = g.abbreviation?.principal;
+      if (abbr && !byAbbreviation.has(abbr)) {
+        byAbbreviation.set(abbr, { key: abbr, label: abbr, grade: g });
+      }
+    });
+    return [...byAbbreviation.values()];
+  }
   if (axis === 'appellation') {
     const byAppellation = new Map<string, OptionEntry>();
     grades.forEach((g) => {
@@ -85,6 +128,8 @@ function correctEntryFor(pool: OptionEntry[], axis: Axis, targetGrade: Grade): O
   const found =
     axis === 'appellation'
       ? pool.find((e) => e.label === targetGrade.appellation)
+      : axis === 'abbreviation'
+      ? pool.find((e) => e.label === targetGrade.abbreviation?.principal)
       : pool.find((e) => e.key === targetGrade.id);
   if (!found) {
     throw new Error(`Aucune entrée trouvée pour le grade "${targetGrade.id}"`);
@@ -127,6 +172,7 @@ export function generateQuestion(
     correctLabel: correctEntry.label,
     options,
     suggestions,
+    acceptedVariants: cfg.answerAxis === 'abbreviation' ? (targetGrade.abbreviation?.variants ?? []) : [],
   };
 }
 
@@ -159,10 +205,11 @@ export interface BuildQuizParams {
 export function buildQuiz({ grades, difficulty, questionTypeMode, length }: BuildQuizParams): Question[] {
   const optionsCount = DIFFICULTY_OPTIONS_COUNT[difficulty];
   const types = questionTypeMode === 'mixed' ? (Object.keys(QUESTION_TYPES) as QuestionTypeKey[]) : [questionTypeMode];
-  const targets = pickTargetOrder(grades, length);
+  const targets = pickTargetOrder(getEligibleGrades(grades, questionTypeMode), length);
 
   return targets.map((targetGrade) => {
-    const type = types[Math.floor(Math.random() * types.length)];
+    const eligibleTypes = types.filter((t) => isEligible(targetGrade, t));
+    const type = eligibleTypes[Math.floor(Math.random() * eligibleTypes.length)];
     return generateQuestion(grades, type, targetGrade, optionsCount);
   });
 }

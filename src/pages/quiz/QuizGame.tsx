@@ -1,7 +1,7 @@
 import type { ChangeEvent, FormEvent } from 'react';
 import { useMemo, useState } from 'react';
 import Insignia from '../../components/Insignia.tsx';
-import type { Answer, Force, OptionEntry, Question } from '../../types.ts';
+import type { AbbreviationVariant, Answer, Force, OptionEntry, Question } from '../../types.ts';
 import './QuizGame.css';
 
 function normalize(str: string): string {
@@ -10,6 +10,11 @@ function normalize(str: string): string {
     .replace(/[̀-ͯ]/g, '')
     .trim()
     .toLowerCase();
+}
+
+function describeVariant(v: AbbreviationVariant): string {
+  if (!v.title) return `${v.abbr} est aussi accepté.`;
+  return `${v.abbr} = ${v.title}${v.context ? ` (${v.context})` : ''}.`;
 }
 
 interface QuizGameProps {
@@ -47,9 +52,11 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
   function handleAutocompleteSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (answered || !inputValue.trim()) return;
-    const correct = normalize(inputValue) === normalize(question.correctLabel ?? '');
+    const typed = normalize(inputValue);
+    const matchedVariant = question.acceptedVariants.find((v) => normalize(v.abbr) === typed);
+    const correct = typed === normalize(question.correctLabel ?? '') || matchedVariant !== undefined;
     setAnswered(true);
-    setAnswers((prev) => [...prev, { question, chosenLabel: inputValue.trim(), correct }]);
+    setAnswers((prev) => [...prev, { question, chosenLabel: inputValue.trim(), correct, matchedVariant }]);
   }
 
   function handleNext() {
@@ -86,6 +93,11 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
           <>
             <span className="pill">Désignation</span>
             <h2 className="quiz-prompt-text">{question.targetGrade.designation}</h2>
+          </>
+        ) : question.promptAxis === 'abbreviation' ? (
+          <>
+            <span className="pill">Abréviation</span>
+            <h2 className="quiz-prompt-text">{question.targetGrade.abbreviation?.principal}</h2>
           </>
         ) : (
           <>
@@ -169,6 +181,11 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
           <p>
             {lastAnswer.correct ? '✓ Bonne réponse !' : `✗ Réponse attendue : ${question.correctLabel}`}
           </p>
+          {lastAnswer.matchedVariant && (
+            <p className="quiz-feedback-note">
+              {describeVariant(lastAnswer.matchedVariant)} Abréviation principale : {question.correctLabel}.
+            </p>
+          )}
           <button type="button" className="btn btn-primary" onClick={handleNext}>
             {isLast ? 'Voir mon score →' : 'Question suivante →'}
           </button>

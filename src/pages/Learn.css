@@ -131,6 +131,20 @@
   color: var(--text);
 }
 
+.grade-detail-text dd ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.grade-abbr {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.grade-variant-context {
+  color: var(--text-secondary);
+}
+
 .grade-detail-nav {
   display: flex;
   align-items: center;
