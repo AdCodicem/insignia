@@ -22,6 +22,16 @@ export type InsigniaSymbol = 'chevron' | 'bar' | 'star';
 
 export type InsigniaColor = 'gold' | 'silver';
 
+// Visuel utilisé pour représenter un grade : épaulette (fourreau d'épaule), gratton (insigne de
+// poitrine haute visibilité) ou gratton basse visibilité. Les grattons n'existent que pour les
+// armées dont les fichiers ont été trouvés (voir CREDITS.md).
+export type InsigniaVariant = 'epaulette' | 'gratton' | 'grattonBV';
+
+// Variante d'arme d'un gratton haute visibilité de l'Armée de Terre : « pied » (galons or et
+// rouge : infanterie, artillerie, génie...) ou « montees » (couleurs inversées, argent : cavalerie,
+// train, matériel...). Le Test utilise toujours « pied ».
+export type GrattonArm = 'pied' | 'montees';
+
 export interface InsigniaSpec {
   symbol: InsigniaSymbol;
   color: InsigniaColor;
@@ -105,7 +115,7 @@ export interface QuizSettings {
   difficulty: Difficulty;
   questionTypeMode: QuestionTypeMode;
   length: QuizLength;
-  lowVis: boolean;
+  insigniaVariant: InsigniaVariant;
 }
 
 export interface Answer {

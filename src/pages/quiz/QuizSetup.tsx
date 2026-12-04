@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS, getEligibleGrades } from '../../utils/quiz.ts';
 import { getBestScore } from '../../utils/storage.ts';
-import { LOWVIS_INSIGNIA } from '../../data/insigniaAssets.ts';
-import type { Difficulty, Force, Grade, QuestionTypeMode, QuizLength, QuizSettings } from '../../types.ts';
+import { INSIGNIA_VARIANT_LABELS, getAvailableVariants } from '../../data/insigniaAssets.ts';
+import type { Difficulty, Force, Grade, InsigniaVariant, QuestionTypeMode, QuizLength, QuizSettings } from '../../types.ts';
 import './QuizSetup.css';
 
 const DIFFICULTIES: Difficulty[] = ['facile', 'moyen', 'difficile', 'expert'];
@@ -28,12 +28,12 @@ export default function QuizSetup({ force, grades, onStart }: QuizSetupProps) {
   const [difficulty, setDifficulty] = useState<Difficulty>('moyen');
   const [questionTypeMode, setQuestionTypeMode] = useState<QuestionTypeMode>('mixed');
   const [length, setLength] = useState<QuizLength>(10);
-  const [lowVis, setLowVis] = useState(false);
+  const [insigniaVariant, setInsigniaVariant] = useState<InsigniaVariant>('epaulette');
   const best = getBestScore(force.id);
 
-  const eligibleCount = getEligibleGrades(grades, questionTypeMode).length;
+  const availableVariants = useMemo(() => getAvailableVariants(grades), [grades]);
+  const eligibleCount = getEligibleGrades(grades, questionTypeMode, insigniaVariant).length;
   const lengthOptions = LENGTH_CHOICES.filter((l) => l === 'all' || l <= grades.length + 10);
-  const hasLowVisSet = useMemo(() => grades.some((g) => LOWVIS_INSIGNIA[g.id]), [grades]);
 
   return (
     <div className="quiz-setup">
@@ -92,17 +92,31 @@ export default function QuizSetup({ force, grades, onStart }: QuizSetupProps) {
         </div>
       </div>
 
-      {hasLowVisSet && (
-        <label className="lowvis-toggle">
-          <input type="checkbox" checked={lowVis} onChange={(e) => setLowVis(e.target.checked)} />
-          Utiliser les insignes basse visibilité
-        </label>
+      {availableVariants.length > 1 && (
+        <div className="quiz-setup-section">
+          <h2>Visuel des insignes</h2>
+          <div className="option-grid">
+            {availableVariants.map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={`option-btn ${insigniaVariant === v ? 'selected' : ''}`}
+                onClick={() => setInsigniaVariant(v)}
+              >
+                {INSIGNIA_VARIANT_LABELS[v]}
+              </button>
+            ))}
+          </div>
+          {insigniaVariant !== 'epaulette' && (
+            <p className="quiz-setup-note">Les grades sans gratton sont exclus des questions à image.</p>
+          )}
+        </div>
       )}
 
       <button
         type="button"
         className="btn btn-primary start-btn"
-        onClick={() => onStart({ difficulty, questionTypeMode, length, lowVis })}
+        onClick={() => onStart({ difficulty, questionTypeMode, length, insigniaVariant })}
       >
         Démarrer le test →
       </button>

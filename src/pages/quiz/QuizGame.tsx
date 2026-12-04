@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import Autocomplete from '../../components/Autocomplete.tsx';
 import Insignia from '../../components/Insignia.tsx';
 import { normalize } from '../../utils/text.ts';
-import type { AbbreviationVariant, Answer, Force, OptionEntry, Question } from '../../types.ts';
+import type { AbbreviationVariant, Answer, Force, InsigniaVariant, OptionEntry, Question } from '../../types.ts';
 import './QuizGame.css';
 
 function describeVariant(v: AbbreviationVariant): string {
@@ -14,11 +14,11 @@ function describeVariant(v: AbbreviationVariant): string {
 interface QuizGameProps {
   force: Force;
   questions: Question[];
-  lowVis: boolean;
+  insigniaVariant: InsigniaVariant;
   onFinish: (answers: Answer[]) => void;
 }
 
-export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGameProps) {
+export default function QuizGame({ force, questions, insigniaVariant, onFinish }: QuizGameProps) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -94,7 +94,7 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
         ) : (
           <>
             <span className="pill">Insigne</span>
-            <Insignia grade={question.targetGrade} force={force} size={140} lowVis={lowVis} />
+            <Insignia grade={question.targetGrade} force={force} size={140} variant={insigniaVariant} />
           </>
         )}
         <p className="quiz-question-text">{question.promptText}</p>
@@ -133,7 +133,7 @@ export default function QuizGame({ force, questions, lowVis, onFinish }: QuizGam
                 onClick={() => handleOptionClick(opt)}
                 disabled={answered}
               >
-                <Insignia grade={opt.grade} force={force} size={80} lowVis={lowVis} />
+                <Insignia grade={opt.grade} force={force} size={80} variant={insigniaVariant} />
               </button>
             );
           })}

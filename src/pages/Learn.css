@@ -14,23 +14,6 @@
   margin-bottom: 1.25rem;
 }
 
-.lowvis-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
-  margin-bottom: 1.25rem;
-}
-
-.lowvis-toggle input {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--gold);
-}
-
 .learn-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -104,6 +87,27 @@
   gap: 2rem;
   margin: 1.25rem 0 1.75rem;
   flex-wrap: wrap;
+}
+
+.grade-insignia-arms {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.grade-insignia-arm {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grade-insignia-arm figcaption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 .grade-detail-text h2 {
