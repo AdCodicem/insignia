@@ -1,6 +1,6 @@
 import './Insignia.css';
-import { REGULAR_INSIGNIA, LOWVIS_INSIGNIA, ROTATE_90_GRADE_IDS } from '../data/insigniaAssets.ts';
-import type { Force, Grade, InsigniaColor } from '../types.ts';
+import { ROTATE_90_GRADE_IDS, getEmptyGrattonColor, getInsigniaAsset, isGratton } from '../data/insigniaAssets.ts';
+import type { Force, Grade, GrattonArm, InsigniaColor, InsigniaVariant } from '../types.ts';
 
 const GOLD = '#d4af37';
 const SILVER = '#d8dbe0';
@@ -150,35 +150,58 @@ interface InsigniaProps {
   force: Force;
   size?: number;
   showLabel?: boolean;
-  lowVis?: boolean;
+  variant?: InsigniaVariant;
+  arm?: GrattonArm;
 }
 
 /**
- * Insigne de grade : utilise l'image réelle (SVG libre de droits, sourcée sur Wikimedia
- * Commons) quand elle est disponible pour ce grade, sinon retombe sur une reconstitution
- * stylisée maison. Passer lowVis pour afficher la variante basse visibilité quand elle existe
- * (sinon, retombe silencieusement sur l'insigne standard).
+ * Insigne de grade. En épaulette : image réelle (SVG libre de droits, sourcé sur Wikimedia
+ * Commons) quand elle existe pour ce grade, sinon reconstitution stylisée maison. En gratton (haute
+ * ou basse visibilité, cadre carré) : image réelle, sinon carré vide du fond de la série, pour ne
+ * pas inventer un insigne non sourcé. arm choisit la variante armes jaunes / armes blanches d'un
+ * gratton haute visibilité.
  */
-export default function Insignia({ grade, force, size = 120, showLabel = false, lowVis = false }: InsigniaProps) {
+export default function Insignia({
+  grade,
+  force,
+  size = 120,
+  showLabel = false,
+  variant = 'epaulette',
+  arm = 'jaunes',
+}: InsigniaProps) {
+  const gratton = isGratton(variant);
   const width = size;
-  const height = size * (170 / 120);
-  const assetUrl = (lowVis && LOWVIS_INSIGNIA[grade.id]) || REGULAR_INSIGNIA[grade.id];
-  const needsRotation = ROTATE_90_GRADE_IDS.has(grade.id);
+  const height = gratton ? size : size * (170 / 120);
+  const assetUrl = getInsigniaAsset(grade.id, variant, arm);
+  const needsRotation = !gratton && ROTATE_90_GRADE_IDS.has(grade.id);
+
+  let content;
+  if (assetUrl) {
+    content = needsRotation ? (
+      <div className="insignia-rotate" style={{ width: height, height: width }}>
+        <img src={assetUrl} alt={grade.designation} />
+      </div>
+    ) : (
+      <img src={assetUrl} alt={grade.designation} className="insignia-img" />
+    );
+  } else if (gratton) {
+    content = (
+      <div
+        className="insignia-empty"
+        role="img"
+        aria-label={`${grade.designation} : gratton non disponible`}
+        title="Gratton non disponible"
+        style={{ background: getEmptyGrattonColor(force, grade, variant) }}
+      />
+    );
+  } else {
+    content = <StylizedInsignia grade={grade} force={force} size={size} />;
+  }
 
   return (
     <div className="insignia" style={{ width: size }}>
       <div className="insignia-frame" style={{ width, height }}>
-        {assetUrl ? (
-          needsRotation ? (
-            <div className="insignia-rotate" style={{ width: height, height: width }}>
-              <img src={assetUrl} alt={grade.designation} />
-            </div>
-          ) : (
-            <img src={assetUrl} alt={grade.designation} className="insignia-img" />
-          )
-        ) : (
-          <StylizedInsignia grade={grade} force={force} size={size} />
-        )}
+        {content}
       </div>
       {showLabel && <div className="insignia-label">{grade.designation}</div>}
     </div>

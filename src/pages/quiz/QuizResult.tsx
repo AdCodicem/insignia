@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Insignia from '../../components/Insignia.tsx';
 import { DIFFICULTY_LABELS, QUESTION_TYPE_LABELS } from '../../utils/quiz.ts';
+import { INSIGNIA_VARIANT_LABELS, hasInsignia } from '../../data/insigniaAssets.ts';
 import type { Answer, Force, QuizSettings, ScoreRecord } from '../../types.ts';
 import './QuizResult.css';
 
@@ -33,6 +34,7 @@ export default function QuizResult({ force, config, answers, record, onRetry, on
         <p>{scoreMessage(record.percent)}</p>
         <p className="quiz-result-config">
           {force.short} · {DIFFICULTY_LABELS[config.difficulty]} · {QUESTION_TYPE_LABELS[config.questionTypeMode]}
+          {config.insigniaVariant !== 'epaulette' && <> · {INSIGNIA_VARIANT_LABELS[config.insigniaVariant]}</>}
         </p>
       </div>
 
@@ -42,7 +44,12 @@ export default function QuizResult({ force, config, answers, record, onRetry, on
           <div className="mistake-list">
             {mistakes.map((m, i) => (
               <div key={i} className="mistake-card card">
-                <Insignia grade={m.question.targetGrade} force={force} size={70} />
+                <Insignia
+                  grade={m.question.targetGrade}
+                  force={force}
+                  size={70}
+                  variant={hasInsignia(m.question.targetGrade, config.insigniaVariant) ? config.insigniaVariant : 'epaulette'}
+                />
                 <div>
                   <p className="mistake-grade">{m.question.targetGrade.designation}</p>
                   <p className="mistake-detail">

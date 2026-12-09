@@ -3,8 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { getForce } from '../data/forces.ts';
 import { getGrades, CATEGORY_LABELS } from '../data/grades/index.ts';
 import Insignia from '../components/Insignia.tsx';
-import { LOWVIS_INSIGNIA } from '../data/insigniaAssets.ts';
-import type { Grade, GradeCategory } from '../types.ts';
+import InsigniaVariantPicker from '../components/InsigniaVariantPicker.tsx';
+import { GRATTON_ARM_LABELS, GRATTON_ARM_METALS, getAvailableVariants, hasArmMetals } from '../data/insigniaAssets.ts';
+import type { Grade, GradeCategory, GrattonArm, InsigniaVariant } from '../types.ts';
 import './Learn.css';
 
 type IndexedGrade = Grade & { i: number };
@@ -14,9 +15,10 @@ export default function Learn() {
   const force = getForce(forceId);
   const grades = getGrades(forceId);
   const [index, setIndex] = useState(0);
-  const [lowVis, setLowVis] = useState(false);
+  const [variantChoice, setVariantChoice] = useState<InsigniaVariant>('epaulette');
 
-  const hasLowVisSet = useMemo(() => grades.some((g) => LOWVIS_INSIGNIA[g.id]), [grades]);
+  const availableVariants = useMemo(() => getAvailableVariants(grades), [grades]);
+  const variant = availableVariants.includes(variantChoice) ? variantChoice : 'epaulette';
 
   const grouped = useMemo(() => {
     const map = new Map<GradeCategory, IndexedGrade[]>();
@@ -29,6 +31,8 @@ export default function Learn() {
 
   const grade = grades[index];
   const titledVariants = grade.abbreviation?.variants?.filter((v) => v.title) ?? [];
+  // Gratton haute visibilité : les deux variantes d'arme quand elles diffèrent pour ce grade.
+  const arms: GrattonArm[] = variant === 'gratton' && hasArmMetals(grade) ? ['jaunes', 'blanches'] : [];
 
   if (!force) return null;
 
@@ -36,12 +40,7 @@ export default function Learn() {
     <div className="learn">
       <div className="learn-heading">
         <h1>Apprendre : {force.short}</h1>
-        {hasLowVisSet && (
-          <label className="lowvis-toggle">
-            <input type="checkbox" checked={lowVis} onChange={(e) => setLowVis(e.target.checked)} />
-            Insignes basse visibilité
-          </label>
-        )}
+        <InsigniaVariantPicker variants={availableVariants} value={variant} onChange={setVariantChoice} />
       </div>
 
       <div className="learn-layout">
@@ -69,7 +68,21 @@ export default function Learn() {
         <section className="grade-detail card">
           <span className="pill">{CATEGORY_LABELS[grade.category]}</span>
           <div className="grade-detail-body">
-            <Insignia grade={grade} force={force} size={130} lowVis={lowVis} />
+            {arms.length > 0 ? (
+              <div className="grade-insignia-arms">
+                {arms.map((arm) => (
+                  <figure key={arm} className="grade-insignia-arm">
+                    <Insignia grade={grade} force={force} size={110} variant={variant} arm={arm} />
+                    <figcaption>
+                      {GRATTON_ARM_LABELS[arm]}
+                      <span className="grade-insignia-metal">{GRATTON_ARM_METALS[arm].metal}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <Insignia grade={grade} force={force} size={130} variant={variant} />
+            )}
             <div className="grade-detail-text">
               <h2>{grade.designation}</h2>
               <dl>
@@ -102,6 +115,21 @@ export default function Learn() {
                   <dt>Commandement habituel</dt>
                   <dd>{grade.commandement}</dd>
                 </div>
+                {hasArmMetals(grade) && (
+                  <div>
+                    <dt>Couleur des galons selon l'arme</dt>
+                    <dd>
+                      <ul>
+                        {(['jaunes', 'blanches'] as const).map((arm) => (
+                          <li key={arm}>
+                            {GRATTON_ARM_METALS[arm].metal}
+                            <span className="grade-variant-context"> : {GRATTON_ARM_METALS[arm].armes}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>

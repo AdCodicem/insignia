@@ -1,7 +1,9 @@
+import { hasInsignia } from '../data/insigniaAssets.ts';
 import type {
   Axis,
   Difficulty,
   Grade,
+  InsigniaVariant,
   OptionEntry,
   Question,
   QuestionTypeConfig,
@@ -48,19 +50,23 @@ export const QUESTION_TYPES: Record<QuestionTypeKey, QuestionTypeConfig> = {
   },
 };
 
-function usesAbbreviation(typeKey: QuestionTypeKey): boolean {
+function usesAxis(typeKey: QuestionTypeKey, axis: Axis): boolean {
   const { promptAxis, answerAxis } = QUESTION_TYPES[typeKey];
-  return promptAxis === 'abbreviation' || answerAxis === 'abbreviation';
+  return promptAxis === axis || answerAxis === axis;
 }
 
-// Un grade sans abréviation ne peut pas être la cible d'une question portant sur les abréviations.
-function isEligible(grade: Grade, typeKey: QuestionTypeKey): boolean {
-  return !usesAbbreviation(typeKey) || grade.abbreviation !== undefined;
+// Un grade sans abréviation ne peut pas être la cible d'une question portant sur les abréviations,
+// ni un grade sans gratton celle d'une question à image quand on joue avec les grattons.
+function isEligible(grade: Grade, typeKey: QuestionTypeKey, variant: InsigniaVariant): boolean {
+  if (usesAxis(typeKey, 'abbreviation') && grade.abbreviation === undefined) return false;
+  if (usesAxis(typeKey, 'insignia') && !hasInsignia(grade, variant)) return false;
+  return true;
 }
 
-// Grades pouvant être la cible d'une question pour ce mode ('mixed' : tous les grades).
-export function getEligibleGrades(grades: Grade[], mode: QuestionTypeMode): Grade[] {
-  return mode === 'mixed' ? grades : grades.filter((g) => isEligible(g, mode));
+// Grades pouvant être la cible d'une question pour ce mode ('mixed' : tous les grades, chacun ne
+// tirant que parmi les types auxquels il est éligible).
+export function getEligibleGrades(grades: Grade[], mode: QuestionTypeMode, variant: InsigniaVariant): Grade[] {
+  return mode === 'mixed' ? grades : grades.filter((g) => isEligible(g, mode, variant));
 }
 
 export const QUESTION_TYPE_LABELS: Record<QuestionTypeMode, string> = {
@@ -97,7 +103,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function buildOptionsPool(grades: Grade[], axis: Axis): OptionEntry[] {
+function buildOptionsPool(grades: Grade[], axis: Axis, variant: InsigniaVariant): OptionEntry[] {
   if (axis === 'abbreviation') {
     const byAbbreviation = new Map<string, OptionEntry>();
     grades.forEach((g) => {
@@ -120,8 +126,8 @@ function buildOptionsPool(grades: Grade[], axis: Axis): OptionEntry[] {
   if (axis === 'designation') {
     return grades.map((g) => ({ key: g.id, label: g.designation, grade: g }));
   }
-  // insignia
-  return grades.map((g) => ({ key: g.id, grade: g }));
+  // insignia : pas de carré vide parmi les propositions
+  return grades.filter((g) => hasInsignia(g, variant)).map((g) => ({ key: g.id, grade: g }));
 }
 
 function correctEntryFor(pool: OptionEntry[], axis: Axis, targetGrade: Grade): OptionEntry {
@@ -149,10 +155,11 @@ export function generateQuestion(
   grades: Grade[],
   typeKey: QuestionTypeKey,
   targetGrade: Grade,
-  optionsCount: number | 'all'
+  optionsCount: number | 'all',
+  variant: InsigniaVariant
 ): Question {
   const cfg = QUESTION_TYPES[typeKey];
-  const pool = buildOptionsPool(grades, cfg.answerAxis);
+  const pool = buildOptionsPool(grades, cfg.answerAxis, variant);
   const correctEntry = correctEntryFor(pool, cfg.answerAxis, targetGrade);
   const others = pool.filter((e) => e.key !== correctEntry.key);
 
@@ -200,16 +207,17 @@ export interface BuildQuizParams {
   difficulty: Difficulty;
   questionTypeMode: QuestionTypeMode;
   length: QuizLength;
+  insigniaVariant: InsigniaVariant;
 }
 
-export function buildQuiz({ grades, difficulty, questionTypeMode, length }: BuildQuizParams): Question[] {
+export function buildQuiz({ grades, difficulty, questionTypeMode, length, insigniaVariant }: BuildQuizParams): Question[] {
   const optionsCount = DIFFICULTY_OPTIONS_COUNT[difficulty];
   const types = questionTypeMode === 'mixed' ? (Object.keys(QUESTION_TYPES) as QuestionTypeKey[]) : [questionTypeMode];
-  const targets = pickTargetOrder(getEligibleGrades(grades, questionTypeMode), length);
+  const targets = pickTargetOrder(getEligibleGrades(grades, questionTypeMode, insigniaVariant), length);
 
   return targets.map((targetGrade) => {
-    const eligibleTypes = types.filter((t) => isEligible(targetGrade, t));
+    const eligibleTypes = types.filter((t) => isEligible(targetGrade, t, insigniaVariant));
     const type = eligibleTypes[Math.floor(Math.random() * eligibleTypes.length)];
-    return generateQuestion(grades, type, targetGrade, optionsCount);
+    return generateQuestion(grades, type, targetGrade, optionsCount, insigniaVariant);
   });
 }

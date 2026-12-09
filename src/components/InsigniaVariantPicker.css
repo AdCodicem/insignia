@@ -1,0 +1,31 @@
+.variant-picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  margin-bottom: 1.25rem;
+}
+
+.variant-picker-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.variant-picker-btn:hover {
+  color: var(--text);
+}
+
+.variant-picker-btn.selected {
+  background: var(--gold-soft);
+  color: var(--gold);
+}

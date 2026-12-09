@@ -16,7 +16,7 @@ strictement pédagogique et non commercial.
 | Série | Armée(s) | Auteur | Licence |
 |---|---|---|---|
 | `Army-FRA-OF-*.svg`, `Army-FRA-OR-*.svg` | Armée de Terre | Bilou, amélioré par Skjoldbro | CC BY-SA 2.0/2.5/3.0 ou GFDL 1.2+ |
-| `France-Army-*_LowVis.svg` | Armée de Terre (basse visibilité) | Skjoldbro | CC BY-SA 4.0 |
+| `France-Army-*_LowVis.svg` | Armée de Terre (grattons basse visibilité) | Skjoldbro | CC BY-SA 4.0 |
 | `French_Air_Force-*.svg` | Armée de l'Air et de l'Espace | Rama | CC BY-SA 2.0 France / CeCILL |
 | `French_Navy-Rama_NG-*.svg`, `French_Navy_NG-*.svg` | Marine nationale | Rama | CC BY-SA 2.0 France / CeCILL |
 | `*_gd.svg` (Gend, Mdc, Adj, Adc, Major, Slt, Ltn, Cne, Cen, Lcl, Col) | Gendarmerie nationale | Mangouste35 | CC BY-SA 3.0 / GFDL 1.2+ |
@@ -27,6 +27,71 @@ française*, *Ranks in the French Army*, *Ranks in the French Air and Space Forc
 the French Navy*, *Grades de la Gendarmerie nationale française*, et vérification visuelle
 directe des fichiers SVG (rendu + comptage des étoiles/barrettes) pour lever les ambiguïtés de
 nommage.
+
+## Grattons (insignes de poitrine)
+
+L'application propose trois visuels par grade : l'épaulette, le gratton haute visibilité et le
+gratton basse visibilité. Seule l'Armée de Terre a des grattons : pour l'Air, la Marine et la
+Gendarmerie, ni Wikimedia Commons ni les articles Wikipédia FR/EN n'en proposent (Commons n'a que des
+galons de manche, `*_Sleeve.svg`, recherche du 04/12/2026). Le choix du gratton n'est donc pas
+proposé pour ces armées.
+
+Un grade sans gratton est affiché comme un carré vide, du fond des autres grattons de la série (vert
+`#2b3d14` en haute visibilité, sable `#9b8856` en basse visibilité), et il est exclu des questions à
+image du Test.
+
+### Haute visibilité
+
+Les fichiers de `src/assets/insignia-gratton/terre` et `src/assets/insignia-gratton-blanches/terre`
+sont dessinés pour ce projet (formes géométriques simples, sans reprise d'image) d'après
+l'infographie officielle **« Grades et distinctions de l'Armée de terre »**, réalisation Arnaud
+Klopfenstein / SIRPAT / Armée de Terre, mise à jour le 09/11/2022 (image transmise par le
+propriétaire du projet ; aucune URL publique trouvée). Formes, nombre et disposition des galons,
+étoiles et bandes, couleurs et proportions y sont relevés grade par grade.
+
+- **Armes jaunes / armes blanches** : l'infographie montre chaque gratton d'officier et de
+  sous-officier en deux versions, galons or et galons argent (« armes jaunes » et « armes
+  blanches », termes de l'infographie). Le Test et la première colonne d'Apprendre utilisent les
+  armes jaunes, comme les épaulettes affichées ; Apprendre montre aussi les armes blanches.
+- **Or / argent selon l'arme** (liste affichée dans Apprendre) : article Wikipédia
+  [Grades de l'Armée de terre française](https://fr.wikipedia.org/wiki/Grades_de_l%27Arm%C3%A9e_de_terre_fran%C3%A7aise),
+  note de la section « Sous-officiers » : galons « or » dans l'infanterie, l'artillerie, le génie,
+  les transmissions, l'ALAT et les spahis ; « argent » pour la cavalerie, le train, le matériel,
+  les anciennes armes montées et les chasseurs.
+- **Militaires du rang** : les bandes de métal des caporaux-chefs suivent l'arme, or ou argent
+  (tableau des militaires du rang de l'infographie), d'où une version armes blanches pour le
+  caporal-chef et le caporal-chef de 1re classe. Les bandes de couleur sont dessinées dans le
+  rouge vif des grattons de l'infographie, plus proche de l'écarlate que du garance. Leur couleur
+  varie selon l'arme (garance, écarlate, jonquille, orange, bleu ciel, bleu clair, bleu foncé,
+  vert légion, vert foncé : section « Militaires du rang » de l'article Wikipédia ci-dessus) ;
+  ces variantes ne sont pas reprises.
+- **Élève officier** : absent de l'infographie, donc carré vide.
+- **Non repris** : le sergent-chef BM2 (distinction, pas un grade) et le maréchal de France
+  (dignité, pas un grade).
+
+### Basse visibilité
+
+Série `France-Army-*_LowVis.svg` de Skjoldbro sur Wikimedia Commons (CC BY-SA 4.0), dans
+`src/assets/insignia-lowvis/terre`.
+
+| Grade | Fichier (préfixe `France-Army-`) |
+|---|---|
+| Soldat | aucun fichier |
+| Soldat de 1re classe | `OR-2 LowVis` |
+| Caporal | `OR-3 LowVis` |
+| Caporal-chef | `OR-4a LowVis` |
+| Caporal-chef de 1re classe | `OR-4b LowVis` |
+| Sergent | `OR-5 LowVis` |
+| Sergent-chef | `OR-6 LowVis` |
+| Adjudant | `OR-8 LowVis` |
+| Adjudant-chef | `OR-9a LowVis` |
+| Major | `OR-9b LowVis` |
+| Élève officier | aucun fichier |
+| Aspirant | `OF-(D) LowVis` |
+| Sous-lieutenant | `OF-1a LowVis` |
+| Lieutenant | `OF-1b LowVis` |
+| Capitaine à colonel | `OF-2` à `OF-5 LowVis` |
+| Généraux (brigade à armée) | `OF-6` à `OF-9 LowVis` |
 
 ## Logos des armées
 
@@ -40,7 +105,7 @@ nommage.
 ## Orientation des insignes de la Gendarmerie
 
 Les fichiers `*_gd.svg` sont dessinés à l'horizontale sur Wikimedia Commons (orientation
-manchette) ; ils sont tournés de 90° en CSS dans `Insignia.jsx` pour être affichés comme des
+manchette) ; ils sont tournés de 90° en CSS dans `Insignia.tsx` pour être affichés comme des
 épaulettes verticales, cohérent avec les autres armées.
 
 ## Abréviations des grades
