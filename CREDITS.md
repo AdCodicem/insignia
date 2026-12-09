@@ -53,9 +53,10 @@ propriétaire du projet ; aucune URL publique trouvée). Formes, nombre et dispo
   sous-officier en deux versions, galons or et galons argent (« armes jaunes » et « armes
   blanches », termes de l'infographie). Le Test et la première colonne d'Apprendre utilisent les
   armes jaunes, comme les épaulettes affichées ; Apprendre montre aussi les armes blanches.
-- **Militaires du rang** : une seule version, celle de l'infographie (bandes rouges, or pour les
-  caporaux-chefs). L'infographie précise que les couleurs varient selon l'arme ; ces variantes ne
-  sont pas reprises.
+- **Militaires du rang** : les bandes de métal des caporaux-chefs suivent l'arme, or ou argent
+  (tableau des militaires du rang de l'infographie), d'où une version armes blanches pour le
+  caporal-chef et le caporal-chef de 1re classe. Les bandes rouges restent rouges : l'infographie
+  précise que leur couleur varie aussi selon l'arme, mais ces variantes ne sont pas reprises.
 - **Élève officier** : absent de l'infographie, donc carré vide.
 - **Non repris** : le sergent-chef BM2 (distinction, pas un grade) et le maréchal de France
   (dignité, pas un grade).
