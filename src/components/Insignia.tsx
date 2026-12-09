@@ -158,7 +158,7 @@ interface InsigniaProps {
  * Insigne de grade. En épaulette : image réelle (SVG libre de droits, sourcé sur Wikimedia
  * Commons) quand elle existe pour ce grade, sinon reconstitution stylisée maison. En gratton (haute
  * ou basse visibilité, cadre carré) : image réelle, sinon carré vide du fond de la série, pour ne
- * pas inventer un insigne non sourcé. arm choisit la variante armes à pied / armes montées d'un
+ * pas inventer un insigne non sourcé. arm choisit la variante armes jaunes / armes blanches d'un
  * gratton haute visibilité.
  */
 export default function Insignia({
@@ -167,7 +167,7 @@ export default function Insignia({
   size = 120,
   showLabel = false,
   variant = 'epaulette',
-  arm = 'pied',
+  arm = 'jaunes',
 }: InsigniaProps) {
   const gratton = isGratton(variant);
   const width = size;

@@ -27,10 +27,10 @@ export type InsigniaColor = 'gold' | 'silver';
 // armées dont les fichiers ont été trouvés (voir CREDITS.md).
 export type InsigniaVariant = 'epaulette' | 'gratton' | 'grattonBV';
 
-// Variante d'arme d'un gratton haute visibilité de l'Armée de Terre : « pied » (galons or et
-// rouge : infanterie, artillerie, génie...) ou « montees » (couleurs inversées, argent : cavalerie,
-// train, matériel...). Le Test utilise toujours « pied ».
-export type GrattonArm = 'pied' | 'montees';
+// Variante d'arme d'un gratton haute visibilité de l'Armée de Terre, selon le métal de l'arme :
+// « jaunes » (galons or : infanterie, artillerie, génie...) ou « blanches » (galons argent :
+// cavalerie, train, matériel...). Le Test utilise toujours « jaunes ».
+export type GrattonArm = 'jaunes' | 'blanches';
 
 export interface InsigniaSpec {
   symbol: InsigniaSymbol;

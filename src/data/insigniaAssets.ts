@@ -14,7 +14,7 @@ const gratton = import.meta.glob('../assets/insignia-gratton/*/*.svg', {
   query: '?url',
   import: 'default',
 }) as Record<string, string>;
-const grattonMontees = import.meta.glob('../assets/insignia-gratton-montees/*/*.svg', {
+const grattonBlanches = import.meta.glob('../assets/insignia-gratton-blanches/*/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -40,10 +40,10 @@ function indexByGradeId(modules: Record<string, string>): Record<string, string>
 }
 
 export const REGULAR_INSIGNIA = indexByGradeId(regular);
-// Grattons haute visibilité, variante « armes à pied » (or/rouge), cohérente avec les épaulettes.
+// Grattons haute visibilité, variante « armes jaunes » (galons or), cohérente avec les épaulettes.
 export const GRATTON_INSIGNIA = indexByGradeId(gratton);
-// Variante « armes montées » (couleurs inversées), seulement pour les grades où elle diffère.
-export const GRATTON_MONTEES_INSIGNIA = indexByGradeId(grattonMontees);
+// Variante « armes blanches » (galons argent), seulement pour les grades où elle diffère.
+export const GRATTON_BLANCHES_INSIGNIA = indexByGradeId(grattonBlanches);
 export const LOWVIS_INSIGNIA = indexByGradeId(lowVis);
 
 export const FORCE_LOGOS = indexByGradeId(logos);
@@ -75,8 +75,8 @@ export const INSIGNIA_VARIANT_LABELS: Record<InsigniaVariant, string> = {
 };
 
 export const GRATTON_ARM_LABELS: Record<GrattonArm, string> = {
-  pied: 'Armes à pied',
-  montees: 'Armes montées',
+  jaunes: 'Armes jaunes',
+  blanches: 'Armes blanches',
 };
 
 export function isGratton(variant: InsigniaVariant): boolean {
@@ -86,10 +86,10 @@ export function isGratton(variant: InsigniaVariant): boolean {
 export function getInsigniaAsset(
   gradeId: string,
   variant: InsigniaVariant,
-  arm: GrattonArm = 'pied'
+  arm: GrattonArm = 'jaunes'
 ): string | undefined {
   if (variant === 'grattonBV') return LOWVIS_INSIGNIA[gradeId];
-  if (variant === 'gratton') return arm === 'montees' ? GRATTON_MONTEES_INSIGNIA[gradeId] : GRATTON_INSIGNIA[gradeId];
+  if (variant === 'gratton') return arm === 'blanches' ? GRATTON_BLANCHES_INSIGNIA[gradeId] : GRATTON_INSIGNIA[gradeId];
   return REGULAR_INSIGNIA[gradeId];
 }
 
@@ -110,11 +110,11 @@ interface GrattonBackground {
   officierGeneral?: string;
 }
 
-// Fond du carré vide affiché à la place d'un gratton manquant : couleur de fond relevée dans les
-// fichiers de la même série (CREDITS.md). Les grattons de généraux ont leur propre fond.
+// Fond du carré vide affiché à la place d'un gratton manquant : couleur de fond des autres
+// grattons de la même série (CREDITS.md). Les grattons de généraux ont leur propre fond.
 const GRATTON_BACKGROUNDS: Partial<Record<ForceId, Partial<Record<InsigniaVariant, GrattonBackground>>>> = {
   terre: {
-    gratton: { default: '#546738', officierGeneral: '#000000' },
+    gratton: { default: '#2b3d14', officierGeneral: '#232222' },
     grattonBV: { default: '#9b8856' },
   },
 };

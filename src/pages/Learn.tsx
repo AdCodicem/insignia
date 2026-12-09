@@ -4,7 +4,7 @@ import { getForce } from '../data/forces.ts';
 import { getGrades, CATEGORY_LABELS } from '../data/grades/index.ts';
 import Insignia from '../components/Insignia.tsx';
 import InsigniaVariantPicker from '../components/InsigniaVariantPicker.tsx';
-import { GRATTON_ARM_LABELS, GRATTON_MONTEES_INSIGNIA, getAvailableVariants } from '../data/insigniaAssets.ts';
+import { GRATTON_ARM_LABELS, GRATTON_BLANCHES_INSIGNIA, getAvailableVariants } from '../data/insigniaAssets.ts';
 import type { Grade, GradeCategory, GrattonArm, InsigniaVariant } from '../types.ts';
 import './Learn.css';
 
@@ -32,7 +32,7 @@ export default function Learn() {
   const grade = grades[index];
   const titledVariants = grade.abbreviation?.variants?.filter((v) => v.title) ?? [];
   // Gratton haute visibilité : les deux variantes d'arme quand elles diffèrent pour ce grade.
-  const arms: GrattonArm[] = variant === 'gratton' && GRATTON_MONTEES_INSIGNIA[grade.id] ? ['pied', 'montees'] : [];
+  const arms: GrattonArm[] = variant === 'gratton' && GRATTON_BLANCHES_INSIGNIA[grade.id] ? ['jaunes', 'blanches'] : [];
 
   if (!force) return null;
 

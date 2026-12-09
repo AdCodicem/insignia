@@ -63,7 +63,9 @@ export default function App() {
         <p>
           Insignes et logos issus de Wikimedia Commons (CC BY-SA / domaine public) — auteurs :
           Rama, Mangouste35, Bilou, Skjoldbro, Cdjp1, Cheposo, Futurhit12, Dorian crd. Quelques
-          grades sans image libre disponible affichent une reconstitution stylisée maison.
+          grades sans image libre disponible affichent une reconstitution stylisée maison. Grattons
+          haute visibilité de l'Armée de Terre redessinés d'après l'infographie officielle « Grades et
+          distinctions de l'Armée de terre » (SIRPAT, 2022).
           L'usage de ces symboles officiels peut être soumis à des restrictions indépendantes du
           droit d'auteur (usage pédagogique non commercial ici). Détails : CREDITS.md.
         </p>
