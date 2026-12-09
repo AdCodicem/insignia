@@ -53,10 +53,18 @@ propriétaire du projet ; aucune URL publique trouvée). Formes, nombre et dispo
   sous-officier en deux versions, galons or et galons argent (« armes jaunes » et « armes
   blanches », termes de l'infographie). Le Test et la première colonne d'Apprendre utilisent les
   armes jaunes, comme les épaulettes affichées ; Apprendre montre aussi les armes blanches.
+- **Or / argent selon l'arme** (liste affichée dans Apprendre) : article Wikipédia
+  [Grades de l'Armée de terre française](https://fr.wikipedia.org/wiki/Grades_de_l%27Arm%C3%A9e_de_terre_fran%C3%A7aise),
+  note de la section « Sous-officiers » : galons « or » dans l'infanterie, l'artillerie, le génie,
+  les transmissions, l'ALAT et les spahis ; « argent » pour la cavalerie, le train, le matériel,
+  les anciennes armes montées et les chasseurs.
 - **Militaires du rang** : les bandes de métal des caporaux-chefs suivent l'arme, or ou argent
   (tableau des militaires du rang de l'infographie), d'où une version armes blanches pour le
-  caporal-chef et le caporal-chef de 1re classe. Les bandes rouges restent rouges : l'infographie
-  précise que leur couleur varie aussi selon l'arme, mais ces variantes ne sont pas reprises.
+  caporal-chef et le caporal-chef de 1re classe. Les bandes de couleur sont dessinées dans le
+  rouge vif des grattons de l'infographie, plus proche de l'écarlate que du garance. Leur couleur
+  varie selon l'arme (garance, écarlate, jonquille, orange, bleu ciel, bleu clair, bleu foncé,
+  vert légion, vert foncé : section « Militaires du rang » de l'article Wikipédia ci-dessus) ;
+  ces variantes ne sont pas reprises.
 - **Élève officier** : absent de l'infographie, donc carré vide.
 - **Non repris** : le sergent-chef BM2 (distinction, pas un grade) et le maréchal de France
   (dignité, pas un grade).

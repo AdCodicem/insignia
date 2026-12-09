@@ -103,11 +103,18 @@
 }
 
 .grade-insignia-arm figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
+}
+
+.grade-insignia-metal {
+  font-weight: 400;
 }
 
 .grade-detail-text h2 {
@@ -195,5 +202,10 @@
 
   .grade-detail-text dl {
     align-items: center;
+  }
+
+  .grade-detail-text dd ul {
+    padding-left: 0;
+    list-style-position: inside;
   }
 }

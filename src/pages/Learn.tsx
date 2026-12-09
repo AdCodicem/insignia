@@ -4,7 +4,7 @@ import { getForce } from '../data/forces.ts';
 import { getGrades, CATEGORY_LABELS } from '../data/grades/index.ts';
 import Insignia from '../components/Insignia.tsx';
 import InsigniaVariantPicker from '../components/InsigniaVariantPicker.tsx';
-import { GRATTON_ARM_LABELS, GRATTON_BLANCHES_INSIGNIA, getAvailableVariants } from '../data/insigniaAssets.ts';
+import { GRATTON_ARM_LABELS, GRATTON_ARM_METALS, getAvailableVariants, hasArmMetals } from '../data/insigniaAssets.ts';
 import type { Grade, GradeCategory, GrattonArm, InsigniaVariant } from '../types.ts';
 import './Learn.css';
 
@@ -32,7 +32,7 @@ export default function Learn() {
   const grade = grades[index];
   const titledVariants = grade.abbreviation?.variants?.filter((v) => v.title) ?? [];
   // Gratton haute visibilité : les deux variantes d'arme quand elles diffèrent pour ce grade.
-  const arms: GrattonArm[] = variant === 'gratton' && GRATTON_BLANCHES_INSIGNIA[grade.id] ? ['jaunes', 'blanches'] : [];
+  const arms: GrattonArm[] = variant === 'gratton' && hasArmMetals(grade) ? ['jaunes', 'blanches'] : [];
 
   if (!force) return null;
 
@@ -73,7 +73,10 @@ export default function Learn() {
                 {arms.map((arm) => (
                   <figure key={arm} className="grade-insignia-arm">
                     <Insignia grade={grade} force={force} size={110} variant={variant} arm={arm} />
-                    <figcaption>{GRATTON_ARM_LABELS[arm]}</figcaption>
+                    <figcaption>
+                      {GRATTON_ARM_LABELS[arm]}
+                      <span className="grade-insignia-metal">{GRATTON_ARM_METALS[arm].metal}</span>
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -112,6 +115,21 @@ export default function Learn() {
                   <dt>Commandement habituel</dt>
                   <dd>{grade.commandement}</dd>
                 </div>
+                {hasArmMetals(grade) && (
+                  <div>
+                    <dt>Couleur des galons selon l'arme</dt>
+                    <dd>
+                      <ul>
+                        {(['jaunes', 'blanches'] as const).map((arm) => (
+                          <li key={arm}>
+                            {GRATTON_ARM_METALS[arm].metal}
+                            <span className="grade-variant-context"> : {GRATTON_ARM_METALS[arm].armes}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </div>
           </div>

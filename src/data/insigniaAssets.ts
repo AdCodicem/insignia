@@ -79,6 +79,18 @@ export const GRATTON_ARM_LABELS: Record<GrattonArm, string> = {
   blanches: 'Armes blanches',
 };
 
+// Métal des galons et armes qui le portent, d'après Wikipédia (« Grades de l'Armée de terre
+// française », note de la section Sous-officiers ; source dans CREDITS.md).
+export const GRATTON_ARM_METALS: Record<GrattonArm, { metal: string; armes: string }> = {
+  jaunes: { metal: 'Or', armes: 'infanterie, artillerie, génie, transmissions, ALAT, spahis' },
+  blanches: { metal: 'Argent', armes: 'cavalerie, train, matériel, anciennes armes montées, chasseurs' },
+};
+
+// Le métal des galons varie selon l'arme pour les grades qui ont une version armes blanches.
+export function hasArmMetals(grade: Grade): boolean {
+  return Boolean(GRATTON_BLANCHES_INSIGNIA[grade.id]);
+}
+
 export function isGratton(variant: InsigniaVariant): boolean {
   return variant !== 'epaulette';
 }
